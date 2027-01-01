@@ -20,12 +20,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageShader
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
@@ -44,7 +47,18 @@ import com.grimreich.ui.theme.CipherCyan
 import com.grimreich.ui.theme.GrimColors
 import com.grimreich.ui.theme.GrimFonts
 
-enum class GrimButtonStyle { BRASS, CRIMSON, VIOLET }
+enum class GrimButtonStyle { BRASS, CRIMSON, VIOLET, GEARS, WAX }
+
+/**
+ * Oblicza kolor paska postępu w zależności od wartości procentowej (0..100).
+ */
+fun calculateProgressBarColor(percentage: Float): Color {
+    return when {
+        percentage < 30f -> BloodRed
+        percentage < 70f -> AbsoluteGold
+        else -> CipherCyan
+    }
+}
 
 /**
  * Prawdziwy 9-slice w Jetpack Compose bez potrzeby kompilacji plików .9.png.
@@ -99,7 +113,7 @@ fun NineSlicePanel(
 }
 
 /**
- * Tło z bezszwowo kafelkowanej tekstury (512x512) + ciemna winieta archiwalna.
+ * Tło z kafelkowanej tekstury (512x512) + ciemna winieta archiwalna.
  */
 @Composable
 fun TiledGrimBackground(
@@ -127,88 +141,22 @@ fun TiledGrimBackground(
 }
 
 /**
- * Oblicza kolor paska postępu w zależności od wartości procentowej (0..100).
- */
-fun calculateProgressBarColor(percentage: Float): Color {
-    return when {
-        percentage < 30f -> BloodRed
-        percentage < 70f -> AbsoluteGold
-        else -> CipherCyan
-    }
-}
-
-/**
- * Gotycki Pasek Postępu (GrimProgressBar).
+ * Mosiężna Rura Spoistości Kotwicy z zaworem (GlassPipeGaugeBar).
  */
 @Composable
-fun GrimProgressBar(
-    label: String,
-    value: Float,
-    modifier: Modifier = Modifier,
-    maxValue: Float = 100f
-) {
-    val progressRatio = (value / maxValue).coerceIn(0f, 1f)
-    val barColor = calculateProgressBarColor(value)
-
-    Column(modifier = modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(label, color = Color.Gray, fontSize = 12.sp)
-            Text("${value.toInt()}/${maxValue.toInt()}", color = barColor, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-        }
-        Spacer(modifier = Modifier.height(4.dp))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(14.dp),
-            contentAlignment = Alignment.CenterStart
-        ) {
-            Image(
-                painter = painterResource(R.drawable.bar_track_brass_512x44),
-                contentDescription = null,
-                contentScale = ContentScale.FillBounds,
-                modifier = Modifier.fillMaxSize()
-            )
-            if (progressRatio > 0.005f) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(progressRatio)
-                        .fillMaxHeight()
-                        .padding(horizontal = 3.dp, vertical = 3.dp)
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.bar_fill_anchor_amber),
-                        contentDescription = null,
-                        contentScale = ContentScale.FillBounds,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
-            }
-        }
-    }
-}
-
-/**
- * Mosiężny wskaźnik z podziałką rejestrową (GrimGaugeBar).
- */
-@Composable
-fun GrimGaugeBar(
+fun GlassPipeGaugeBar(
     label: String,
     valueText: String,
     progress: Float,
-    @DrawableRes fillRes: Int,
-    modifier: Modifier = Modifier,
-    barHeight: Dp = 20.dp
+    modifier: Modifier = Modifier
 ) {
     val animatedProgress by animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
         animationSpec = tween(durationMillis = 320),
-        label = "gaugeProgress"
+        label = "pipeProgress"
     )
 
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -233,24 +181,29 @@ fun GrimGaugeBar(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(barHeight),
+                .height(36.dp),
             contentAlignment = Alignment.CenterStart
         ) {
             Image(
-                painter = painterResource(R.drawable.bar_track_brass_512x44),
+                painter = painterResource(R.drawable.bar_anchor_pipe_empty),
                 contentDescription = null,
                 contentScale = ContentScale.FillBounds,
                 modifier = Modifier.fillMaxSize()
             )
+
+            val startRatio = 0.257f
+            val maxFillWidthRatio = 0.546f
+            val currentFillRatio = startRatio + maxFillWidthRatio * animatedProgress
+
             if (animatedProgress > 0.005f) {
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth(animatedProgress)
+                        .fillMaxWidth(currentFillRatio)
                         .fillMaxHeight()
                         .padding(horizontal = 4.dp, vertical = 4.dp)
                 ) {
                     Image(
-                        painter = painterResource(fillRes),
+                        painter = painterResource(R.drawable.bar_anchor_pipe_full),
                         contentDescription = null,
                         contentScale = ContentScale.FillBounds,
                         modifier = Modifier.fillMaxSize()
@@ -262,7 +215,122 @@ fun GrimGaugeBar(
 }
 
 /**
- * Ciężki, nitowany przycisk akcji ze stanem wciśnięcia (GrimTactileButton).
+ * Gotycki Pasek Postępu (GrimProgressBar).
+ */
+@Composable
+fun GrimProgressBar(
+    label: String,
+    value: Float,
+    modifier: Modifier = Modifier,
+    maxValue: Float = 100f
+) {
+    GlassPipeGaugeBar(
+        label = label,
+        valueText = "${value.toInt()}/${maxValue.toInt()}",
+        progress = value / maxValue.coerceAtLeast(1f),
+        modifier = modifier
+    )
+}
+
+/**
+ * Manometr Niestabilności Szyfru z obracaną mosiężną igłą (AnalogGaugeMeter).
+ */
+@Composable
+fun AnalogGaugeMeter(
+    instabilityPct: Float,
+    modifier: Modifier = Modifier
+) {
+    val angle = -75f + (instabilityPct.coerceIn(0f, 100f) / 100f) * 150f
+
+    Box(
+        modifier = modifier.size(120.dp, 80.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            painter = painterResource(R.drawable.gauge_instability_dial),
+            contentDescription = "Manometr Niestabilności Szyfru",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize()
+        )
+
+        Image(
+            painter = painterResource(R.drawable.gauge_instability_needle),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer(
+                    rotationZ = angle,
+                    transformOrigin = TransformOrigin(0.499f, 0.838f)
+                )
+        )
+    }
+}
+
+/**
+ * Skrzydlata Tablica Nagłówkowa Trybunału (TribunalHeaderPlaque).
+ */
+@Composable
+fun TribunalHeaderPlaque(
+    title: String,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(54.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            painter = painterResource(R.drawable.header_tribunal_plaque),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.fillMaxSize()
+        )
+        Text(
+            text = title.uppercase(),
+            fontFamily = GrimFonts.Display,
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp,
+            letterSpacing = 2.2.sp,
+            color = GrimColors.BrassBright
+        )
+    }
+}
+
+/**
+ * Podarta Etykieta Papierowa ze Stemblem Kary (PenaltyPaperStamp).
+ */
+@Composable
+fun PenaltyPaperStamp(
+    text: String,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .width(180.dp)
+            .height(44.dp)
+            .rotate(-2f),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            painter = painterResource(R.drawable.stamp_enemy_penalty_paper),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.fillMaxSize()
+        )
+        Text(
+            text = text,
+            fontFamily = GrimFonts.Mono,
+            fontWeight = FontWeight.Bold,
+            fontSize = 11.sp,
+            color = GrimColors.CrimsonBright
+        )
+    }
+}
+
+/**
+ * Ciężki nitowany przycisk akcji (GrimTactileButton).
  */
 @Composable
 fun GrimTactileButton(
@@ -276,16 +344,22 @@ fun GrimTactileButton(
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
 
+    val scale = if (isPressed) 0.97f else 1.0f
+    val alpha = if (enabled) (if (isPressed) 0.85f else 1.0f) else 0.45f
+
     val bgRes = when {
         !enabled -> R.drawable.btn_iron_disabled
-        style == GrimButtonStyle.BRASS -> if (isPressed) R.drawable.btn_brass_pressed else R.drawable.btn_brass_normal
+        style == GrimButtonStyle.GEARS -> R.drawable.btn_combat_brass_gears
+        style == GrimButtonStyle.WAX -> R.drawable.btn_combat_crimson_wax
         style == GrimButtonStyle.CRIMSON -> if (isPressed) R.drawable.btn_crimson_pressed else R.drawable.btn_crimson_normal
-        else -> R.drawable.btn_violet_seal_normal
+        style == GrimButtonStyle.VIOLET -> R.drawable.btn_violet_seal_normal
+        else -> if (isPressed) R.drawable.btn_brass_pressed else R.drawable.btn_brass_normal
     }
 
     Box(
         modifier = modifier
             .heightIn(min = 50.dp)
+            .graphicsLayer(scaleX = scale, scaleY = scale, alpha = alpha)
             .clickable(
                 enabled = enabled,
                 interactionSource = interactionSource,
@@ -301,9 +375,7 @@ fun GrimTactileButton(
             modifier = Modifier.matchParentSize()
         )
         Row(
-            modifier = Modifier
-                .padding(horizontal = 18.dp, vertical = 10.dp)
-                .alpha(if (enabled) 1f else 0.45f),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -328,9 +400,23 @@ fun GrimTactileButton(
     }
 }
 
-/**
- * Kompaktowa plakietka zasobu w górnym HUD (GrimResourceBadge).
- */
+@Composable
+fun GrimGaugeBar(
+    label: String,
+    valueText: String,
+    progress: Float,
+    @DrawableRes fillRes: Int,
+    modifier: Modifier = Modifier,
+    barHeight: Dp = 20.dp
+) {
+    GlassPipeGaugeBar(
+        label = label,
+        valueText = valueText,
+        progress = progress,
+        modifier = modifier
+    )
+}
+
 @Composable
 fun GrimResourceBadge(
     @DrawableRes iconRes: Int,
@@ -363,9 +449,6 @@ fun GrimResourceBadge(
     }
 }
 
-/**
- * Portret w mosiężnej ramce (GrimPortraitFrame).
- */
 @Composable
 fun GrimPortraitFrame(
     @DrawableRes portraitRes: Int,
@@ -392,34 +475,14 @@ fun GrimPortraitFrame(
     }
 }
 
-/**
- * Stempel Trybunału (TribunalStampBadge).
- */
 @Composable
 fun TribunalStampBadge(
     text: String,
     modifier: Modifier = Modifier
 ) {
-    Box(
-        modifier = modifier
-            .background(GrimColors.CrimsonDark.copy(alpha = 0.55f), RoundedCornerShape(3.dp))
-            .border(1.5.dp, GrimColors.CrimsonMid, RoundedCornerShape(3.dp))
-            .padding(horizontal = 10.dp, vertical = 4.dp)
-    ) {
-        Text(
-            text = text.uppercase(),
-            fontFamily = GrimFonts.Mono,
-            fontWeight = FontWeight.Bold,
-            fontSize = 11.sp,
-            letterSpacing = 0.8.sp,
-            color = GrimColors.CrimsonBright
-        )
-    }
+    PenaltyPaperStamp(text = text, modifier = modifier)
 }
 
-/**
- * Dolny pasek nitowanych zakładek (GrimBottomNavBar).
- */
 @Composable
 fun GrimBottomNavBar(
     activeTab: GrimTab,
@@ -485,9 +548,6 @@ fun GrimBottomNavBar(
     }
 }
 
-/**
- * Gotycka Karta Interfejsu (GrimCard).
- */
 @Composable
 fun GrimCard(
     title: String,

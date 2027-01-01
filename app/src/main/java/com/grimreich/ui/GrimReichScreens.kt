@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -28,14 +29,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.grimreich.R
+import com.grimreich.ui.components.AnalogGaugeMeter
+import com.grimreich.ui.components.GlassPipeGaugeBar
 import com.grimreich.ui.components.GrimBottomNavBar
 import com.grimreich.ui.components.GrimButtonStyle
-import com.grimreich.ui.components.GrimGaugeBar
 import com.grimreich.ui.components.GrimPortraitFrame
 import com.grimreich.ui.components.GrimResourceBadge
 import com.grimreich.ui.components.GrimTactileButton
 import com.grimreich.ui.components.NineSlicePanel
-import com.grimreich.ui.components.TribunalStampBadge
+import com.grimreich.ui.components.PenaltyPaperStamp
+import com.grimreich.ui.components.TribunalHeaderPlaque
 import com.grimreich.ui.theme.GrimColors
 import com.grimreich.ui.theme.GrimFonts
 
@@ -47,21 +50,19 @@ fun GrimReichRoot(viewModel: GrimReichViewModel = viewModel()) {
     val state by viewModel.state.collectAsState()
 
     val bgDrawableRes = when (state.activeTab) {
-        GrimTab.PUSTE_DROGI -> R.drawable.bg_hollow_roads_city
-        GrimTab.STARCIE_WYMAZANIA -> R.drawable.bg_tribunal_court
-        GrimTab.REJESTR_PRAWDY -> R.drawable.bg_archivist_office
+        GrimTab.PUSTE_DROGI -> R.drawable.bg_northern_gate
+        GrimTab.STARCIE_WYMAZANIA -> R.drawable.bg_tribunal_hall
+        GrimTab.REJESTR_PRAWDY -> R.drawable.bg_rejestr_prawdy_book
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // --- PEŁNOEKRANIOWE TŁO KRAJOBRAZOWE Z MAKIET ---
         Image(
             painter = painterResource(id = bgDrawableRes),
-            contentDescription = "Tło Sceny",
+            contentDescription = "Tło Lokacji",
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
 
-        // Gradient przyciemniający dla czytelności ram i paneli 9-slice
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -172,12 +173,11 @@ fun PusteDrogiScreen(
             }
         }
 
-        // 2. Spoistość Kotwicy
-        GrimGaugeBar(
+        // 2. Mosiężna Rura Spoistości Kotwicy z płynnym bursztynem
+        GlassPipeGaugeBar(
             label = "Spoistość Kotwicy",
             valueText = "${state.anchorCohesion}/${state.anchorMax}",
-            progress = state.anchorCohesion.toFloat() / state.anchorMax.coerceAtLeast(1),
-            fillRes = R.drawable.bar_fill_anchor_amber
+            progress = state.anchorCohesion.toFloat() / state.anchorMax.coerceAtLeast(1)
         )
 
         // 3. Nawigator 7 Fenomenów Pęknięcia
@@ -200,10 +200,10 @@ fun PusteDrogiScreen(
             }
         }
 
-        // 4. Dolna karta aktywnego Fenomenu + Niestabilność Szyfru
+        // 4. Dolna karta aktywnego Fenomenu + Manometr Niestabilności Szyfru
         NineSlicePanel(
             panelRes = R.drawable.panel_archival_brass_9slice,
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
@@ -211,7 +211,7 @@ fun PusteDrogiScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Column(modifier = Modifier.weight(1.7f)) {
+                Column(modifier = Modifier.weight(1.8f)) {
                     Text(
                         text = "AKTYWNY FENOMEN: ${state.activeZone.fullTitle}",
                         fontFamily = GrimFonts.Display,
@@ -233,13 +233,24 @@ fun PusteDrogiScreen(
                     )
                 }
 
-                Box(modifier = Modifier.weight(1f)) {
-                    GrimGaugeBar(
-                        label = "Niestabilność Szyfru",
-                        valueText = "${state.globalInstabilityPct}%",
-                        progress = state.globalInstabilityPct / 100f,
-                        fillRes = R.drawable.bar_fill_instability_crimson,
-                        barHeight = 16.dp
+                // Manometr Niestabilności Szyfru z obracaną igłą
+                Row(
+                    modifier = Modifier.weight(1.2f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(
+                            text = "Niestabilność Szyfru: ${state.globalInstabilityPct}%",
+                            fontFamily = GrimFonts.Mono,
+                            fontSize = 11.sp,
+                            color = GrimColors.CrimsonBright
+                        )
+                    }
+                    Spacer(Modifier.width(6.dp))
+                    AnalogGaugeMeter(
+                        instabilityPct = state.globalInstabilityPct.toFloat(),
+                        modifier = Modifier.size(90.dp, 60.dp)
                     )
                 }
             }
@@ -254,7 +265,7 @@ private fun PhenomenonZoneCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val cardBg = if (selected) R.drawable.card_zone_active_240x320 else R.drawable.card_zone_locked_240x320
+    val cardBg = if (selected) R.drawable.card_zone_active_painterly else R.drawable.card_zone_locked_painterly
     Box(
         modifier = modifier
             .clickable(enabled = zone.unlocked, onClick = onClick)
@@ -328,17 +339,10 @@ fun StarcieWymazaniaScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Nagłówek
-        Text(
-            text = "STARCIE WYMAZANIA",
-            fontFamily = GrimFonts.Display,
-            fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
-            letterSpacing = 2.4.sp,
-            color = GrimColors.BrassBright
-        )
+        // Skrzydlata Tablica Nagłówkowa
+        TribunalHeaderPlaque(title = "STARCIE WYMAZANIA")
 
-        // Karta Przeciwnika (2 kolumny: portret + dane i stempel kary)
+        // Karta Przeciwnika (2 kolumny: panoramiczny baner Cienia po lewej + dane i podarta etykieta po prawej)
         NineSlicePanel(
             panelRes = R.drawable.panel_tribunal_crimson_9slice,
             contentPadding = PaddingValues(14.dp),
@@ -351,14 +355,24 @@ fun StarcieWymazaniaScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                GrimPortraitFrame(
-                    portraitRes = R.drawable.portrait_shadow_enemy,
-                    contentDescription = state.enemy.name,
-                    size = 96.dp
-                )
+                // Panoramiczny Baner Cienia
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(6.dp))
+                        .border(1.dp, GrimColors.CrimsonMid, RoundedCornerShape(6.dp))
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.banner_enemy_shadow),
+                        contentDescription = state.enemy.name,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
 
                 Column(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1.3f),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
@@ -380,13 +394,7 @@ fun StarcieWymazaniaScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        TribunalStampBadge(text = "Kradnie ${state.enemy.drainPerTurn} Masy / Turę")
-                        Text(
-                            text = "Opór Korekty: ${state.enemy.integrityCurrent}/${state.enemy.integrityMax}",
-                            fontFamily = GrimFonts.Mono,
-                            fontSize = 11.sp,
-                            color = GrimColors.TextSecondary
-                        )
+                        PenaltyPaperStamp(text = "Kradnie ${state.enemy.drainPerTurn} Masy / Turę")
                     }
                     Text(
                         text = state.lastCombatNote,
@@ -446,17 +454,15 @@ fun StarcieWymazaniaScreen(
                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                 modifier = Modifier.weight(1f)
             ) {
-                GrimGaugeBar(
+                GlassPipeGaugeBar(
                     label = "Spoistość Kotwicy",
                     valueText = "${state.anchorCohesion}/${state.anchorMax}",
-                    progress = state.anchorCohesion.toFloat() / state.anchorMax.coerceAtLeast(1),
-                    fillRes = R.drawable.bar_fill_anchor_amber,
-                    barHeight = 18.dp
+                    progress = state.anchorCohesion.toFloat() / state.anchorMax.coerceAtLeast(1)
                 )
             }
         }
 
-        // Dolny wiersz: 2 ciężkie przyciski akcji bojowych
+        // Dolny wiersz: 2 malarskie przyciski akcji bojowych
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -464,14 +470,14 @@ fun StarcieWymazaniaScreen(
             GrimTactileButton(
                 text = "Wyciągnij Masę (+4)",
                 onClick = onExtractMass,
-                style = GrimButtonStyle.BRASS,
+                style = GrimButtonStyle.GEARS,
                 iconRes = R.drawable.hud_masa_gear,
                 modifier = Modifier.weight(1f)
             )
             GrimTactileButton(
                 text = "Zablokuj Wymazanie (-3)",
                 onClick = onBlockErasure,
-                style = GrimButtonStyle.CRIMSON,
+                style = GrimButtonStyle.WAX,
                 iconRes = R.drawable.hud_kotwica_anchor,
                 enabled = state.ontologicalMass >= 3,
                 modifier = Modifier.weight(1f)
@@ -593,7 +599,7 @@ fun RejestrPrawdyScreen(
             // Zapisane Wyroki Trybunału (przewijalna księga)
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "ZAPISANE WYROKI TRYBUNAŁU",
+                    text = "ZAPISANE WYROKI TRYBUNAŁU W SZYFRZE:",
                     fontFamily = GrimFonts.Mono,
                     fontSize = 10.sp,
                     letterSpacing = 1.5.sp,

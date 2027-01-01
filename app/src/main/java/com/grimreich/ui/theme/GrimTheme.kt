@@ -6,9 +6,11 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.grimreich.R
 
 // --- CANON GOTHIC PALETTE ---
 val BoneWhite = Color(0xFFF0EAD6)
@@ -51,10 +53,23 @@ object GrimColors {
     val TextInkDark = Color(0xFF1E1A16)
 }
 
+/**
+ * Typografia Diegetyczna z podpiętymi czcionkami Google Fonts (Cinzel, Crimson Pro, IBM Plex Mono).
+ */
 object GrimFonts {
-    val Display: FontFamily = FontFamily.Serif
-    val Body: FontFamily = FontFamily.Serif
-    val Mono: FontFamily = FontFamily.Monospace
+    val Display: FontFamily = FontFamily(
+        Font(R.font.grim_display_bold, FontWeight.Bold),
+        Font(R.font.grim_display_semibold, FontWeight.SemiBold)
+    )
+    val Body: FontFamily = FontFamily(
+        Font(R.font.grim_body_regular, FontWeight.Normal),
+        Font(R.font.grim_body_bold, FontWeight.Bold),
+        Font(R.font.grim_body_italic, FontWeight.Normal)
+    )
+    val Mono: FontFamily = FontFamily(
+        Font(R.font.grim_mono_bold, FontWeight.Bold),
+        Font(R.font.grim_mono_regular, FontWeight.Normal)
+    )
 }
 
 /**
