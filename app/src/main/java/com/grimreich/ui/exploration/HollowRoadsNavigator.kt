@@ -50,8 +50,8 @@ fun calculatePhenomenonInstability(phenomenon: Phenomenon, globalStability: Floa
 }
 
 /**
- * Interaktywny Nawigator Pustych Dróg z Czystymi Wektorami Canvas (HollowRoadsNavigator).
- * Całkowicie wolny od dawnych starych grafiki z wtopionym tekstem!
+ * Interaktywny Nawigator Pustych Dróg z Wektorowym Artu Canvas (HollowRoadsNavigator).
+ * 100% Czyste kafelki bez starych napisów czy spuścizny dawnego interfejsu.
  */
 @Composable
 fun HollowRoadsNavigator(
@@ -80,8 +80,8 @@ fun HollowRoadsNavigator(
 
                 Box(
                     modifier = Modifier
-                        .width(120.dp)
-                        .height(64.dp)
+                        .width(125.dp)
+                        .height(68.dp)
                         .clip(RoundedCornerShape(6.dp))
                         .border(
                             width = if (isActive) 2.dp else 1.dp,
@@ -90,7 +90,7 @@ fun HollowRoadsNavigator(
                         )
                         .clickable(enabled = isDiscovered) { onSelectPhenomenon(phenomenon) }
                 ) {
-                    // Proceduralny Canvas Render Art bez tekstu
+                    // Wektorowy Canvas Art Strefy (100% czysty, zero tekstu)
                     PhenomenonCanvasArt(
                         type = phenomenon.type,
                         modifier = Modifier.fillMaxSize()
@@ -100,7 +100,7 @@ fun HollowRoadsNavigator(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(if (isActive) Color.Red.copy(alpha = 0.25f) else Color.Black.copy(alpha = 0.5f))
+                            .background(if (isActive) Color.Red.copy(alpha = 0.25f) else Color.Black.copy(alpha = 0.55f))
                     )
 
                     // Czysty tekst dynamiczny wygenerowany przez Compose

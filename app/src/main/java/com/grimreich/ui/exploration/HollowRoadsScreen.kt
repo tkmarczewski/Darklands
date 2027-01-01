@@ -23,18 +23,32 @@ import androidx.compose.ui.unit.sp
 import com.grimreich.R
 import com.grimreich.domain.model.GameAction
 import com.grimreich.domain.model.GameState
+import com.grimreich.domain.model.PhenomenonType
 import com.grimreich.ui.components.GrimCard
 import com.grimreich.ui.components.GrimProgressBar
 import com.grimreich.ui.effects.calculateGlitchIntensity
 import com.grimreich.ui.effects.glitchEffect
-import com.grimreich.ui.graphics.PhenomenonCanvasArt
 import com.grimreich.ui.theme.AbsoluteGold
 import com.grimreich.ui.theme.BoneWhite
 import com.grimreich.ui.theme.CipherCyan
 
 /**
- * Nowoczesny, Graficzny Ekran Podróży po Pustych Drogach z Proceduralnym Renderowaniem Canvas Art.
- * Wolny od dawnych starych napisów i spuścizny dawnego interfejsu.
+ * Zwraca czysty zasób graficzny ilustracji krajobrazowej (bez jakichkolwiek wtopionych napisów).
+ */
+fun getCleanRegionBgDrawable(type: PhenomenonType): Int {
+    return when (type) {
+        PhenomenonType.MST -> R.drawable.bg_region_north_coast
+        PhenomenonType.BLOOD -> R.drawable.bg_region_crown_plains
+        PhenomenonType.REFLECTION -> R.drawable.bg_region_heartland
+        PhenomenonType.FULLNESS -> R.drawable.bg_region_south_ruins
+        PhenomenonType.DEPTH -> R.drawable.bg_region_south_mountains
+        PhenomenonType.FRACTURE -> R.drawable.bg_region_steppe
+        PhenomenonType.ANOMALY -> R.drawable.bg_region_wild_lands
+    }
+}
+
+/**
+ * Atmosferyczny, Klimatyczny Ekran Podróży GrimReich (Mroczne Dark Fantasy Art bez napisów na grafice).
  */
 @Composable
 fun HollowRoadsScreen(
@@ -43,28 +57,31 @@ fun HollowRoadsScreen(
 ) {
     val glitchIntensity = calculateGlitchIntensity(state.anchor.stability, state.anchor.metaAwareness)
     val isGlitchActive = glitchIntensity > 0.5f
+    val bgIllustrationRes = getCleanRegionBgDrawable(state.world.activePhenomenon.type)
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .glitchEffect(active = isGlitchActive, intensity = glitchIntensity)
     ) {
-        // --- 100% CZYSTY PROCEDURALNY CANVAS ART TŁA ---
-        PhenomenonCanvasArt(
-            type = state.world.activePhenomenon.type,
+        // --- CZYSTA ILUSTRACJA KRAJOBRAZU DARK FANTASY ---
+        Image(
+            painter = painterResource(id = bgIllustrationRes),
+            contentDescription = "Ilustracja Krajobrazu Fenomenu",
+            contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
 
-        // Przezroczysty gradient nakładkowy
+        // Głęboka winieta i mroczny gradient klimatyczny
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color.Black.copy(alpha = 0.70f),
-                            Color.Black.copy(alpha = 0.35f),
-                            Color.Black.copy(alpha = 0.85f)
+                            Color.Black.copy(alpha = 0.85f),
+                            Color.Black.copy(alpha = 0.45f),
+                            Color.Black.copy(alpha = 0.95f)
                         )
                     )
                 )
@@ -75,12 +92,11 @@ fun HollowRoadsScreen(
                 .fillMaxSize()
                 .padding(16.dp)
         ) {
-            // --- NAGŁÓWEK KOTWICY Z PORTRETEM ---
+            // --- NAGŁÓWEK KOTWICY Z PORTRETEM W RYCERZEM ---
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Portret Kotwicy w ramce
                 Box(
                     modifier = Modifier
                         .size(56.dp)
@@ -90,7 +106,7 @@ fun HollowRoadsScreen(
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.port_knight),
-                        contentDescription = "Portret Kotwicy",
+                        contentDescription = "Portret Rycerza Kotwicy",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
@@ -113,7 +129,7 @@ fun HollowRoadsScreen(
                     )
                 }
 
-                // Wskaźniki Wektorowe
+                // Wskaźniki Artefaktów
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Image(
                         painter = painterResource(id = R.drawable.ic_artifact_core),
@@ -155,7 +171,7 @@ fun HollowRoadsScreen(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // --- NAWIGATOR 7 FENOMENÓW ---
+            // --- NAWIGATOR 7 FENOMENÓW PUSTYCH DRÓG ---
             HollowRoadsNavigator(
                 activeType = state.world.activePhenomenon.type,
                 discoveredTypes = state.world.discoveredPhenomena,
@@ -164,13 +180,13 @@ fun HollowRoadsScreen(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // --- AKTYWNA STREFA FENOMENU ---
+            // --- OPIS AKTYWNEGO FENOMENU ---
             GrimCard(title = "AKTYWNY FENOMEN: ${state.world.activePhenomenon.name}") {
                 Text(state.world.activePhenomenon.description, color = BoneWhite, fontSize = 12.sp)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Globalna Stabilność: ${state.world.globalStability.toInt()}%",
-                    color = if (state.isCollapsing) Color.Red else Color.Green,
+                    text = "Globalna Niestabilność Szyfru: ${state.world.globalStability.toInt()}%",
+                    color = if (state.isCollapsing) Color.Red else Color(0xFF00FFCC),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -221,7 +237,7 @@ fun HollowRoadsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .background(Color.Black.copy(alpha = 0.7f), RoundedCornerShape(6.dp))
+                    .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(6.dp))
                     .border(1.dp, Color(0xFF222233), RoundedCornerShape(6.dp))
                     .padding(8.dp)
             ) {
