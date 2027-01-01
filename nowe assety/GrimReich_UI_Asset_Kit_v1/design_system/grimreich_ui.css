@@ -1,0 +1,123 @@
+/* GRIMREICH — DIEGETIC ARCHIVAL UI STYLESHEET (Ready for Web/Capacitor/HTML5/Godot CSS) */
+:root {
+  --gr-bg-void: #0D0E10;
+  --gr-bg-slate: #16181C;
+  --gr-bg-panel: #1D1F24;
+  --gr-parchment-dark: #23201C;
+  --gr-parchment-page: #C8B899;
+
+  --gr-iron-dark: #25272C;
+  --gr-iron-mid: #3E424A;
+  --gr-iron-light: #616670;
+
+  --gr-brass-dark: #5E4A2B;
+  --gr-brass-mid: #9E7E49;
+  --gr-brass-bright: #D4B373;
+  --gr-amber-glow: #E0A13B;
+
+  --gr-crimson-dark: #571619;
+  --gr-crimson-mid: #8F2429;
+  --gr-crimson-bright: #C93E43;
+
+  --gr-violet-dark: #3E2357;
+  --gr-violet-mid: #754C9C;
+  --gr-violet-bright: #B082DE;
+
+  --gr-text-primary: #E6DEC8;
+  --gr-text-secondary: #A8A08F;
+  --gr-text-muted: #6D685E;
+  --gr-text-ink: #1E1A16;
+
+  --gr-font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --gr-font-body: 'Crimson Pro', 'Lora', Georgia, serif;
+  --gr-font-mono: 'IBM Plex Mono', monospace;
+
+  --gr-safe-x: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+body {
+  background-color: var(--gr-bg-void);
+  color: var(--gr-text-primary);
+  font-family: var(--gr-font-body);
+  margin: 0;
+  padding: 0;
+}
+
+.gr-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 12px var(--gr-safe-x) 10px;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+/* 9-Slice Archival Brass Panel */
+.gr-panel-brass {
+  border-style: solid;
+  border-width: 18px;
+  border-image-source: url('../ui/panels/panel_archival_brass_9slice.png');
+  border-image-slice: 32 fill;
+  border-image-repeat: stretch;
+  color: var(--gr-text-primary);
+}
+
+.gr-panel-crimson {
+  border-style: solid;
+  border-width: 18px;
+  border-image-source: url('../ui/panels/panel_tribunal_crimson_9slice.png');
+  border-image-slice: 32 fill;
+  border-image-repeat: stretch;
+}
+
+.gr-panel-parchment {
+  border-style: solid;
+  border-width: 18px;
+  border-image-source: url('../ui/panels/panel_ledger_parchment_9slice.png');
+  border-image-slice: 32 fill;
+  border-image-repeat: stretch;
+  color: var(--gr-text-ink);
+}
+
+.gr-title {
+  font-family: var(--gr-font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gr-brass-bright);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+}
+
+.gr-stamp-tribunal {
+  font-family: var(--gr-font-mono);
+  color: var(--gr-crimson-bright);
+  border: 2px solid var(--gr-crimson-mid);
+  padding: 4px 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(87, 22, 25, 0.25);
+}
+
+.gr-btn-brass, .gr-btn-crimson {
+  font-family: var(--gr-font-display);
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  color: var(--gr-text-primary);
+  min-height: 52px;
+  cursor: pointer;
+  background-size: 100% 100%;
+  border: none;
+  text-shadow: 0 2px 4px #000;
+}
+
+.gr-btn-brass {
+  background-image: url('../ui/buttons/btn_brass_normal.png');
+}
+.gr-btn-brass:active {
+  background-image: url('../ui/buttons/btn_brass_pressed.png');
+}
+.gr-btn-crimson {
+  background-image: url('../ui/buttons/btn_crimson_normal.png');
+}
+.gr-btn-crimson:active {
+  background-image: url('../ui/buttons/btn_crimson_pressed.png');
+}
