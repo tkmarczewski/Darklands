@@ -1,0 +1,535 @@
+[
+  {
+    "id": "guard_start",
+    "npcId": "guard",
+    "text": "Stój! Mgła gęstnieje, a prawo musi być przestrzegane. Czego szukasz w cieniu murów?",
+    "choices": [
+      {
+        "text": "Melduję wykonanie wyroku (Wyrok Inkwizycji).",
+        "targetNodeId": "guard_verdict_done",
+        "requiredQuestId": "q_inquisition_verdict",
+        "requiredQuestStatus": "objective_met"
+      },
+      {
+        "text": "Melduję o dezerterze (ZADANIE: Dezerter).",
+        "targetNodeId": "guard_deserter_done",
+        "requiredQuestId": "q_deserter",
+        "requiredQuestStatus": "objective_met"
+      },
+      {
+        "text": "Czy coś niepokojącego działo się ostatnio?",
+        "targetNodeId": "guard_quest_check"
+      },
+      {
+        "text": "Wyglądasz na zmęczonego. Odpocznij chwilę.",
+        "targetNodeId": "guard_relaxed",
+        "requiredAttributes": { "charisma": 12 }
+      },
+      {
+        "text": "Tylko przechodzę.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "guard_relaxed",
+    "npcId": "guard",
+    "text": "Dziękuję... rzadko kto tutaj dostrzega w nas ludzi. Jeśli chcesz pomóc, idź do Portu. Tam błąka się dezerter.",
+    "choices": [
+      {
+        "text": "Sprawdzę to (ZADANIE: Dezerter).",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_deserter",
+        "requiredQuestId": "q_deserter",
+        "requiredQuestStatus": "available"
+      }
+    ]
+  },
+  {
+    "id": "deserter_start",
+    "npcId": "deserter",
+    "text": "Nie zbliżaj się! Widziałem jak niebo mrugało... Widziałem liczby pod chmurami! Jesteśmy błędem!",
+    "choices": [
+      {
+        "text": "Milcz i wracaj do posterunku albo zginiesz!",
+        "targetNodeId": "deserter_obey",
+        "requiredAttributes": { "strength": 14 }
+      },
+      {
+        "text": "Powiedz mi o tym Szyfrze. Co dokładnie widziałeś?",
+        "targetNodeId": "deserter_truth",
+        "requiredAttributes": { "intelligence": 15 }
+      },
+      {
+        "text": "Jesteś niebezpieczny. Muszę cię uciszyć (WALKA).",
+        "targetNodeId": "end",
+        "isCombatTrigger": true,
+        "triggerValue": "bandit"
+      }
+    ]
+  },
+  {
+    "id": "deserter_obey",
+    "npcId": "deserter",
+    "text": "Dobrze, dobrze! Nie krzycz... Wrócę. Ale wy i tak nie rozumiecie...",
+    "choices": [
+      {
+        "text": "Wracaj (ZAKOŃCZ ZADANIE).",
+        "targetNodeId": "end",
+        "triggerEvent": "advance_quest",
+        "triggerValue": "q_deserter"
+      }
+    ]
+  },
+  {
+    "id": "deserter_truth",
+    "npcId": "deserter",
+    "text": "Widziałem Szyfr... #000000... Wyraz 'NULL' wyryty w słońcu. Odchodzę do Miejsca Pomiędzy.",
+    "choices": [
+      {
+        "text": "Pozwól mu odejść (ZYSKAJ WIEDZĘ).",
+        "targetNodeId": "deserter_revelation",
+        "triggerEvent": "unlock_lore",
+        "triggerValue": "lore_cipher_sun"
+      }
+    ]
+  },
+  {
+    "id": "deserter_revelation",
+    "npcId": "none",
+    "text": "Gdy dezerter znika w mgle, czujesz, jak ciężar jego słów zapisuje się w Twojej pamięci. To nie był obłęd, to była obserwacja.",
+    "choices": [
+      {
+        "text": "Wróć zameldować o zdarzeniu.",
+        "targetNodeId": "end",
+        "triggerEvent": "advance_quest",
+        "triggerValue": "q_deserter"
+      }
+    ]
+  },
+  {
+    "id": "guard_quest_check",
+    "npcId": "guard",
+    "text": "Mgła wypluwa potwory... Inkwizycja szuka ochotników do wyeliminowania pewnego kultysty. Jesteś zainteresowany?",
+    "choices": [
+      {
+        "text": "Tak, pomogę (PRZYJMIJ: Wyrok Inkwizycji).",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_inquisition_verdict",
+        "requiredQuestId": "q_inquisition_verdict",
+        "requiredQuestStatus": "available"
+      },
+      {
+        "text": "Może innym razem.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "merchant_start",
+    "npcId": "merchant",
+    "text": "Witaj, wędrowcze! Mam towary z całego Boreas, o ile masz złoto. Albo może szukasz pracy? Mgła utrudnia zbiory.",
+    "choices": [
+      {
+        "text": "Przynoszę zioła z mgły (Żniwa Mgły).",
+        "targetNodeId": "merchant_report_back",
+        "requiredQuestId": "q_coast_harvest",
+        "requiredQuestStatus": "objective_met"
+      },
+      {
+        "text": "Szukam ziół echa w mgle (Żniwa Mgły).",
+        "targetNodeId": "harvest_herbs_coast",
+        "requiredQuestId": "q_coast_harvest",
+        "requiredQuestStatus": "active"
+      },
+      {
+        "text": "Pokaż mi swoje towary.",
+        "targetNodeId": "end",
+        "triggerEvent": "open_market"
+      },
+      {
+        "text": "O jakich zbiorach mówisz?",
+        "targetNodeId": "merchant_quest_check",
+        "requiredQuestId": "q_coast_harvest",
+        "requiredQuestStatus": "available"
+      },
+      {
+        "text": "Tylko się rozglądam.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "merchant_quest_check",
+    "npcId": "merchant",
+    "text": "Archiwiści potrzebują rzadkich ziół z mgły. Płacę dobrze, jeśli przyniesiesz mi ich wystarczająco dużo.",
+    "choices": [
+      {
+        "text": "Zajmę się tym (PRZYJMIJ: Żniwa Mgły).",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_coast_harvest",
+        "requiredQuestId": "q_coast_harvest",
+        "requiredQuestStatus": "available"
+      },
+      {
+        "text": "Nie mam na to czasu.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "guard_verdict_done",
+    "npcId": "guard",
+    "text": "Kultysta nie żyje? Doskonale. Inkwizycja dziękuje za usunięcie tej skazy na paradygmacie. Przygotuj się, wkrótce możesz być potrzebny w Twierdzy.",
+    "choices": [
+      {
+        "text": "Zrozumiałem (ODBIERZ NAGRODĘ).",
+        "targetNodeId": "end",
+        "triggerEvent": "complete_quest",
+        "triggerValue": "q_inquisition_verdict"
+      }
+    ]
+  },
+  {
+    "id": "guard_deserter_done",
+    "npcId": "guard",
+    "text": "Dezerter uciszony? Prawo Boreas znów jest silne. Widzę w tobie potencjał, którego nie wolno zmarnować na tym pustkowiu.",
+    "choices": [
+      {
+        "text": "Dziękuję (ODBIERZ NAGRODĘ).",
+        "targetNodeId": "end",
+        "triggerEvent": "complete_quest",
+        "triggerValue": "q_deserter"
+      }
+    ]
+  },
+  {
+    "id": "merchant_report_back",
+    "npcId": "merchant",
+    "text": "Masz te zioła? Widzę blask echa w twoich oczach... to dobra partia. Może zainteresuje cię Twierdza Żelaznej? Mam tam list do dowódcy.",
+    "choices": [
+      {
+        "text": "Proszę, oto zioła (ZAKOŃCZ).",
+        "targetNodeId": "merchant_next_task",
+        "triggerEvent": "complete_quest",
+        "triggerValue": "q_coast_harvest"
+      }
+    ]
+  },
+  {
+    "id": "merchant_next_task",
+    "npcId": "merchant",
+    "text": "Skoro jesteś taki sprawny... Dostarcz ten list do Twierdzy Żelaznej. Dowódca Ferrum zapłaci ci godziwie za trud podróży.",
+    "choices": [
+      {
+        "text": "Dobrze, zajmę się tym (ZADANIE: List do Twierdzy).",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_fortress_letter",
+        "requiredQuestId": "q_fortress_letter",
+        "requiredQuestStatus": "available"
+      },
+      {
+        "text": "Nie teraz.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "fortress_commander_letter",
+    "npcId": "guard",
+    "text": "List od starego Aldousa? No dobrze... Dowódca Ferrum czeka w bastionie. Możesz wejść.",
+    "choices": [
+      {
+        "text": "Dziękuję (ZAKOŃCZ DOSTAWĘ).",
+        "targetNodeId": "end",
+        "triggerEvent": "complete_quest",
+        "triggerValue": "q_fortress_letter"
+      }
+    ]
+  },
+  {
+    "id": "mira_start",
+    "npcId": "mira",
+    "text": "Słowa są fragmentami prawdy... Jakby rzeczywistość próbowała wymazać własną historię. Czy pomożesz mi ją ocalić?",
+    "choices": [
+      {
+        "text": "Zamelduję o anomalii (Cienie Archiwistów).",
+        "targetNodeId": "mira_report_back",
+        "requiredQuestId": "q_scribes_1",
+        "requiredQuestStatus": "objective_met"
+      },
+      {
+        "text": "Zbadam te pęknięcia.",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_scribes_1",
+        "requiredQuestId": "q_scribes_1",
+        "requiredQuestStatus": "available"
+      }
+    ]
+  },
+  {
+    "id": "mira_report_back",
+    "npcId": "mira",
+    "text": "Kronika znów drży... Czy odnalazłeś to, co zostało podmienione? Każdy wpis ma znaczenie dla stabilności tego snu.",
+    "choices": [
+      {
+        "text": "Tak, oto dowody (ZAKOŃCZ).",
+        "targetNodeId": "end",
+        "triggerEvent": "complete_quest",
+        "triggerValue": "q_scribes_1"
+      }
+    ]
+  },
+  {
+    "id": "ravenn_start",
+    "npcId": "ravenn",
+    "text": "Zbliż się, wędrowcze. Widzę, że ślady beztwarzowych wyroków nie są ci obce. Boreas krwawi, a Szyfr zaciera ślady. Czy jesteś gotów poznać prawdę o gabinecie bez śladów?",
+    "choices": [
+      {
+        "text": "Tak, Ravenn. Prowadź.",
+        "targetNodeId": "ravenn_check_path"
+      },
+      {
+        "text": "To nie moja sprawa.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "ravenn_ambush_suspect",
+    "npcId": "ravenn",
+    "text": "Stój, Kotwico. Twoja trasa podróżny jest... podejrzanie zsynchronizowana z serią wyroków wykonanych bez użycia ostrza. Jesteś albo największym pechowcem w Boreas, albo tym, kogo szukam. Ravenn Beztwarzowy chce z Tobą rozmawiać w Opactwie Ciszy.",
+    "choices": [
+      {
+        "text": "Pójdę tam. (ZADANIE: Gabinet bez śladów)",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_verdict_1",
+        "requiredQuestId": "q_verdict_1",
+        "requiredQuestStatus": "available"
+      },
+      {
+        "text": "Nie mam z tym nic wspólnego.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "ravenn_ambush_investigator",
+    "npcId": "ravenn",
+    "text": "Twoje kroki odbijają się echem w Szyfrze, wędrowcze. Widziałeś ciała, których nikt nie powinien widzieć. Jeśli chcesz zatrzymać ten proces, przyjdź do Opactwa Ciszy. Ja, Ravenn, będę na Ciebie czekał.",
+    "choices": [
+      {
+        "text": "Zrozumiałem. (ZADANIE: Gabinet bez śladów)",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_verdict_1",
+        "requiredQuestId": "q_verdict_1",
+        "requiredQuestStatus": "available"
+      }
+    ]
+  },
+  {
+    "id": "ravenn_check_path",
+    "npcId": "ravenn",
+    "text": "Najpierw muszę wiedzieć, z kim rozmawiam...",
+    "choices": [
+        {
+            "text": "[ANALIZUJ DOWODY]",
+            "targetNodeId": "ravenn_investigator",
+            "triggerEvent": "check_world_flag",
+            "triggerValue": "verdict_path_investigator"
+        },
+        {
+            "text": "[OCZEKUJ WYROKU]",
+            "targetNodeId": "ravenn_accused",
+            "triggerEvent": "check_world_flag",
+            "triggerValue": "verdict_path_suspect"
+        }
+    ]
+  },
+  {
+    "id": "ravenn_investigator",
+    "npcId": "ravenn",
+    "text": "Twoja trasa podróżny jest godna podziwu. Śledziłeś te usterki, zamiast przed nimi uciekać. Pomóż mi wejść do gabinetu, musimy zabezpieczyć dowody.",
+    "choices": [
+        {
+            "text": "Zrobię to. (AKTYWUJ: Gabinet bez śladów)",
+            "targetNodeId": "end",
+            "triggerEvent": "activate_quest",
+            "triggerValue": "q_verdict_1",
+            "requiredQuestId": "q_verdict_1",
+            "requiredQuestStatus": "available"
+        }
+    ]
+  },
+  {
+    "id": "ravenn_accused",
+    "npcId": "ravenn",
+    "text": "Bilety Twojej sesji są w komplecie. Wybrzeże, Port, Twierdza... Twoja trasa pokrywa się z każdym morderstwem. Nie szukasz mordercy, Ty nim jesteś, bo tylko Ty przeżywasz każdą usterkę. Co masz na swoją obronę?",
+    "choices": [
+      {
+        "text": "To Szyfr mnie ściga, nie ja go tworzę!",
+        "targetNodeId": "ravenn_defended",
+        "requiredAttributes": { "intelligence": 16 }
+      },
+      {
+          "text": "To kłamstwa! Nie masz dowodów!",
+          "targetNodeId": "ravenn_defended",
+          "requiredAttributes": { "charisma": 15 }
+      },
+      {
+        "text": "Nie wyjdę stąd żywy, prawda? (WALKA)",
+        "targetNodeId": "end",
+        "isCombatTrigger": true,
+        "triggerValue": "blood_wraith"
+      }
+    ]
+  },
+  {
+      "id": "ravenn_defended",
+      "npcId": "ravenn",
+      "text": "Twoje słowa mają pewną... ontologiczną wagę. No dobrze. Jeśli chcesz dowieść niewinności, wejdź do tego gabinetu i znajdź prawdziwego sprawcę.",
+      "choices": [
+          {
+              "text": "Zrobię to. (AKTYWUJ: Gabinet bez śladów)",
+              "targetNodeId": "end",
+              "triggerEvent": "activate_quest",
+              "triggerValue": "q_verdict_1",
+              "requiredQuestId": "q_verdict_1",
+              "requiredQuestStatus": "available"
+          }
+      ]
+  },
+  {
+    "id": "quest_report_back_generic",
+    "npcId": "npc",
+    "text": "A więc udało ci się? Doskonale. Twoje wysiłki nie pojdą na marne, wędrowcze.",
+    "choices": [
+      {
+        "text": "Dziękuję za nagrodę (ZAKOŃCZ).",
+        "targetNodeId": "end",
+        "triggerEvent": "complete_quest",
+        "triggerValue": "active"
+      }
+    ]
+  },
+  {
+    "id": "peasant_start",
+    "npcId": "peasant",
+    "text": "Wybacz, panie... Mgła zabiera nam wszystko. Jeśli masz odwagę, spójrz na tablicę ogłoszeń, tam są prośby od tych, co jeszcze mają nadzieję.",
+    "choices": [
+      { "text": "Zajmę się twoją sprawą.", "targetNodeId": "end", "triggerEvent": "activate_quest", "triggerValue": "active" },
+      { "text": "Tylko słucham.", "targetNodeId": "end" }
+    ]
+  },
+  {
+    "id": "peasant_quest_check",
+    "npcId": "peasant",
+    "text": "Czy udało ci się rozwiązać sprawę z tablicy? Cała wioska na ciebie liczy.",
+    "choices": [
+      { "text": "Jeszcze nad tym pracuję.", "targetNodeId": "end" },
+      {
+        "text": "Zadanie wykonane (ODBIERZ NAGRODĘ).",
+        "targetNodeId": "end",
+        "triggerEvent": "complete_quest",
+        "triggerValue": "active",
+        "requiredQuestStatus": "objective_met"
+      }
+    ]
+  },
+  {
+    "id": "priest_start",
+    "npcId": "priest",
+    "text": "Szyfr Świata drży pod ciężarem naszych grzechów. Szukamy kogoś, kto ustabilizuje paradygmat wiary w tym regionie.",
+    "choices": [
+      { "text": "Podejmę się tego zadania.", "targetNodeId": "end", "triggerEvent": "activate_quest", "triggerValue": "active" },
+      { "text": "Niech Absolut ma was w opiece.", "targetNodeId": "end" }
+    ]
+  },
+  {
+    "id": "monk_start",
+    "npcId": "monk",
+    "text": "Cisza jest jedyną odpowiedzią na Echo. Ale nawet w ciszy słychać wołanie o pomoc.",
+    "choices": [
+      { "text": "Pomogę wam odzyskać spokój.", "targetNodeId": "end", "triggerEvent": "activate_quest", "triggerValue": "active" },
+      { "text": "Zostawię cię w Twoich myślach.", "targetNodeId": "end" }
+    ]
+  },
+  {
+    "id": "assassin_start",
+    "npcId": "assassin",
+    "text": "Niektórzy muszą zostać wymazani, by inni mogli istnieć. To czysta matematyka istnienia.",
+    "choices": [
+      { "text": "Przyjmuję zlecenie.", "targetNodeId": "end", "triggerEvent": "activate_quest", "triggerValue": "active" },
+      { "text": "Nie jestem mordercą.", "targetNodeId": "end" }
+    ]
+  },
+  {
+    "id": "fortress_guard_start",
+    "npcId": "guard",
+    "text": "Stój! Twierdza Żelazna stoi niewzruszona. Jeśli szukasz Dowódcy Ferruma, musisz mieć ważny powód. Inaczej wracaj do mgły.",
+    "choices": [
+      {
+        "text": "Mam wiadomość dla Dowódcy (List do Twierdzy).",
+        "targetNodeId": "fortress_commander_letter",
+        "requiredQuestId": "q_fortress_letter",
+        "requiredQuestStatus": "active"
+      },
+      {
+        "text": "Tylko przechodzę.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "ritualist_start",
+    "npcId": "ritualist",
+    "text": "Krew jest kluczem, a Kotwica zamkiem. Chcesz zobaczyć, co jest po drugiej stronie Szyfru?",
+    "choices": [
+      { "text": "Pokaż mi drogę.", "targetNodeId": "end", "triggerEvent": "activate_quest", "triggerValue": "active" },
+      { "text": "Innym razem.", "targetNodeId": "end" }
+    ]
+  },
+  {
+    "id": "noble_start",
+    "npcId": "noble",
+    "text": "Moje dziedzictwo pęka jak sucha gałąź. Odzyskaj to, co należy do mojego rodu, zanim nicość to pochłonie.",
+    "choices": [
+      { "text": "Uczynię to dla nagrody.", "targetNodeId": "end", "triggerEvent": "activate_quest", "triggerValue": "active" },
+      { "text": "Twoje złoto mnie nie kusi.", "targetNodeId": "end" }
+    ]
+  },
+  {
+    "id": "scholar_start",
+    "npcId": "scholar",
+    "text": "Dane są niekompletne. Potrzebuję próbek echa z tamtego miejsca, by zrozumieć tę usterkę.",
+    "choices": [
+      { "text": "Zgromadzę dla Ciebie te informacje.", "targetNodeId": "end", "triggerEvent": "activate_quest", "triggerValue": "active" },
+      { "text": "Nauka mnie nudzi.", "targetNodeId": "end" }
+    ]
+  },
+  {
+    "id": "archivist_start",
+    "npcId": "archivist",
+    "text": "Każdy czyn musi być zapisany. Ale niektóre strony Kroniki są puste... Pomóż mi je wypełnić.",
+    "choices": [
+      { "text": "Zapiszmy nową historię.", "targetNodeId": "end", "triggerEvent": "activate_quest", "triggerValue": "active" },
+      { "text": "Wolę pozostać poza rejestrem.", "targetNodeId": "end" }
+    ]
+  },
+  {
+    "id": "hunter_start",
+    "npcId": "hunter",
+    "text": "Bestia, która krąży wokół murów, nie jest z tego świata. Jej kod jest zepsuty. Trzeba go wyciąć.",
+    "choices": [
+      { "text": "Polujmy razem.", "targetNodeId": "end", "triggerEvent": "activate_quest", "triggerValue": "active" },
+      { "text": "Niech sama zdechnie.", "targetNodeId": "end" }
+    ]
+  }
+]

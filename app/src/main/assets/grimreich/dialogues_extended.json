@@ -1,0 +1,665 @@
+[
+  {
+    "id": "q_blood_icon_start",
+    "npcId": "peasant",
+    "text": "Panie! Posąg w Raskhold... on krwawi! Ikona szepcze nasze imiona, a ludzie znikają we mgle. Błagam, pomóż nam, zanim wszyscy zostaniemy wymazani!",
+    "choices": [
+      {
+        "text": "Zajmę się Krwawą Ikoną. (PRZYJMIJ)",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_blood_icon"
+      },
+      {
+        "text": "To nie moja sprawa.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "q_lost_apostle_start",
+    "npcId": "priest",
+    "text": "Brat Kael oszalał. Ukradł 'Księgę Zer' i uciekł do lasów. Jeśli odprawi rytuał restartu, cała nasza sesja rzeczywistości przestanie istnieć. Musisz go powstrzymać!",
+    "choices": [
+      {
+        "text": "Odnajdę apostoła i odzyskam księgę.",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_lost_apostle"
+      }
+    ]
+  },
+  {
+    "id": "q_altar_silence_start",
+    "npcId": "monk",
+    "text": "Pod Opactwem bije serce Ciszy. To Strefa Buforowa, o której nikt nie powinien wiedzieć. Coś się tam obudziło... coś, co żywi się naszymi wspomnieniami.",
+    "choices": [
+      {
+        "text": "Zejdę do fundamentów Opactwa.",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_altar_silence"
+      }
+    ]
+  },
+  {
+    "id": "q_house_shadows_start",
+    "npcId": "noble",
+    "text": "Moja sypialnia... coś w niej jest. Słyszę drapanie o strukturę świata. Moi strażnicy znika i zostają po nich tylko puste pancerze. Pomóż mi, Kotwico!",
+    "choices": [
+      {
+        "text": "Spędzę noc w Twoim domu. Zobaczę, co czai się w cieniach.",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_house_shadows"
+      }
+    ]
+  },
+  {
+    "id": "q_golden_ruins_betrayal_start",
+    "npcId": "scholar",
+    "text": "Ekspedycja do Złotych Ruin... kontakt został zerwany. Boję się, że ktoś próbował zrebootować sesję tylko dla siebie. Musisz sprawdzić wykopaliska.",
+    "choices": [
+      {
+        "text": "Sprawdzę, co stało się w ruinach.",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_golden_ruins_betrayal"
+      }
+    ]
+  },
+  {
+    "id": "q_shadowless_wolves_start",
+    "npcId": "hunter",
+    "text": "Widziałeś ich? Wilki bez cieni... One nie gryzą ciała, one wygryzają nas z Kroniki. Jeśli stracisz cień, przestaniesz istnieć w oczach Szyfru.",
+    "choices": [
+      {
+        "text": "Wytropię tę watahę.",
+        "targetNodeId": "end",
+        "triggerEvent": "activate_quest",
+        "triggerValue": "q_shadowless_wolves"
+      }
+    ]
+  },
+  {
+    "id": "cracked_chronicle_int_test",
+    "npcId": "none",
+    "text": "Kronika drży w Twoich dłoniach. Atrament wydaje się pulsować, układając się w kształty, które nie powinny istnieć. Pomiędzy wierszami dostrzegasz pęknięcia w samej strukturze zapisu – coś próbuje wyciec z tej historii.",
+    "choices": [
+      {
+        "text": "Odczytaj prawdziwy szyfr ukryty w pęknięciach.",
+        "targetNodeId": "mira_report_back",
+        "triggerEvent": "advance_quest",
+        "triggerValue": "q_scribes_1",
+        "requiredAttributes": { "intelligence": 16 }
+      },
+      {
+        "text": "Skup się na pulsowaniu atramentu – to kod.",
+        "targetNodeId": "mira_report_back",
+        "triggerEvent": "advance_quest",
+        "triggerValue": "q_scribes_1",
+        "requiredAttributes": { "perception": 14 }
+      },
+      {
+        "text": "To tylko błąd w druku. Ignoruj to (Zwykłe czytanie).",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "harvest_herbs_coast",
+    "npcId": "none",
+    "text": "Mgła na wybrzeżu jest gęsta i lodowata. Dostrzegasz błękitne kwiaty, które wydają się pulsować w rytm Twojego serca. To rzadkie zioła echa, których szuka kupiec.",
+    "choices": [
+      {
+        "text": "Zbierz zioła (Wymaga: Zwinność 12+).",
+        "targetNodeId": "end",
+        "requiredAttributes": { "agility": 12 },
+        "triggerEvent": "advance_quest",
+        "triggerValue": "q_coast_harvest"
+      },
+      {
+        "text": "Opuść to miejsce.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "verdict_office_per_test",
+    "npcId": "ravenn",
+    "text": "Gabinet jest sterylny, niemal przerażająco czysty. Ale pod kątem, w którym pada światło lampy gazowej, kurz na ścianach układa się w nienaturalne wzory. To nie kurz. To wyryte w eterze runy, które wymazują pamięć o tym, kto tu przebywał.",
+    "choices": [
+      {
+        "text": "Dostrzeż geometryczny mechanizm runiczny. To pułapka na percepcję.",
+        "targetNodeId": "verdict_runes",
+        "requiredAttributes": { "perception": 18 }
+      },
+      {
+        "text": "Zanalizuj wzory – to sekwencja wymazująca.",
+        "targetNodeId": "verdict_runes",
+        "requiredAttributes": { "intelligence": 15 }
+      },
+      {
+        "text": "Nic tu nie ma. To tylko zwykły brud.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "blood_ritual_will_test",
+    "npcId": "ritualist",
+    "text": "Rytualista wyciąga ku Tobie dłonie czarne od zaschniętej krwi. 'Oddaj mi swoje wspomnienie o matce. Złamię twoją wolę, by zobaczyć prawdę o twojej krwi. Jeśli się oprzesz, twoja krew poświadczy o twoim zakłamaniu.'",
+    "choices": [
+      {
+        "text": "Skup się na swoim wnętrzu i odeprzyj wizję rytuału.",
+        "targetNodeId": "blood_ritual_success",
+        "triggerEvent": "advance_quest",
+        "triggerValue": "q_blood_5_hard",
+        "requiredAttributes": { "willpower": 16 }
+      },
+      {
+        "text": "Zmów krótką modlitwę o ochronę duszy.",
+        "targetNodeId": "blood_ritual_success",
+        "triggerEvent": "advance_quest",
+        "triggerValue": "q_blood_5_hard",
+        "requiredAttributes": { "piety": 18 }
+      },
+      {
+        "text": "Ulegnij rytuałowi (Niebezpieczne).",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "blood_ritual_success",
+    "npcId": "ritualist",
+    "text": "Twoja wola jest jak stal... lub twoja wiara jak tarcza. Rytualista cofa się, a jego wizja pęka jak lustro.",
+    "choices": [
+      {
+        "text": "Teraz moja kolej na prawdę.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "margin_note_complex",
+    "npcId": "archivist",
+    "text": "Dopisek na stronie Kroniki: 'Podmiot wykazuje anomalie w percepcji. Czytanie kodu źródłowego zakończone sukcesem. Czy on widzi nas, czy tylko my widzimy go?' Słowa zaczynają się obracać na stronie.",
+    "choices": [
+      {
+        "text": "Zrozum, że to komentarz bezpośrednio do Ciebie.",
+        "targetNodeId": "meta_truth_reveal",
+        "triggerEvent": "advance_quest",
+        "triggerValue": "q_meta_1",
+        "requiredAttributes": { "perception": 20 }
+      },
+      {
+        "text": "Próbuj rozszyfrować autorów tej notatki.",
+        "targetNodeId": "meta_truth_reveal",
+        "triggerEvent": "advance_quest",
+        "triggerValue": "q_meta_1",
+        "requiredAttributes": { "intelligence": 18 }
+      },
+      {
+        "text": "Zamknij Kronikę. To zbyt wiele.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "meta_truth_reveal",
+    "npcId": "archivist",
+    "text": "Świat wokół Ciebie na sekundę zamiera. Widzisz przez chwilę marginesy strony, na której zapisana jest cała Twoja podróż. Widzisz miejsce na komentarz Twojego gracza.",
+    "choices": [
+      {
+        "text": "To ja wybieram kierunek.",
+        "targetNodeId": "end",
+        "triggerEvent": "complete_quest",
+        "triggerValue": "q_meta_7"
+      }
+    ]
+  },
+  {
+    "id": "masked_impostor_reveal",
+    "npcId": "guard",
+    "text": "To niemożliwe... Wyglądasz dokładnie jak on. Ale on przed chwilą wszedł do Karczmy!",
+    "choices": [
+      { "text": "To oszustwo. Prowadź mnie do niego.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_three_masks" }
+    ]
+  },
+  {
+    "id": "raven_messenger",
+    "npcId": "assassin",
+    "text": "Bractwo nie zapomina. Twoja krew należy do nas, Kotwico.",
+    "choices": [
+      { "text": "Próbujcie ją odebrać.", "targetNodeId": "end", "isCombatTrigger": true, "triggerEvent": "advance_quest", "triggerValue": "q_raven_oath" }
+    ]
+  },
+  {
+    "id": "ritual_seal_start",
+    "npcId": "ritualist",
+    "text": "Ostatnia pieczęć wymaga Twojego podpisu na eterze. Czy jesteś gotów stać się częścią Maszyny?",
+    "choices": [
+      { "text": "Nigdy.", "targetNodeId": "end", "isCombatTrigger": true, "triggerEvent": "advance_quest", "triggerValue": "q_ritualist_seal" }
+    ]
+  },
+  {
+    "id": "voice_inside_head",
+    "npcId": "none",
+    "text": "(Twój własny głos szepcze w Twoim umyśle): 'Wszystko, co widzisz, jest tylko odbiciem. Ty jesteś oryginałem, ale oni chcą Twojej symetrii.'",
+    "choices": [
+      { "text": "Odejdź z moich myśli.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_not_your_voice" }
+    ]
+  },
+  {
+    "id": "forbidden_book_dialogue",
+    "npcId": "archivist",
+    "text": "Księga zaczęła zapisywać Twoją śmierć. Patrz, atrament wciąż jest mokry...",
+    "choices": [
+      { "text": "Zniszczę to przeznaczenie.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_book_writes_itself" }
+    ]
+  },
+  {
+    "id": "ghost_ship_start",
+    "npcId": "none",
+    "text": "Statki nie mają załogi, a ich żagle są utkane z mgły. Słyszysz jednak dzwon bijący pod pokładem.",
+    "choices": [
+      { "text": "Zbadaj ładownię.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_stone_haven_dusk" }
+    ]
+  },
+  {
+    "id": "ruin_heart_silence",
+    "npcId": "none",
+    "text": "W centrum ruin bije wielkie, kamienne serce. Z każdym uderzeniem świat traci nasycenie kolorów.",
+    "choices": [
+      { "text": "Ustabilizuj tętno ruin.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_black_maw_wakes" }
+    ]
+  },
+  {
+    "id": "void_bridge_crossing",
+    "npcId": "none",
+    "text": "Most pod Twoimi stopami wydaje się być tylko sugestią. Pod nim nie ma nawet ciemności – jest tylko Nicość.",
+    "choices": [
+      { "text": "Idź naprzód, nie patrząc w dół.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_bridge_over_nothing" }
+    ]
+  },
+  {
+    "id": "storm_summoning",
+    "npcId": "none",
+    "text": "Wznosisz ręce, a niebo odpowiada rykiem statycznego szumu. Burza echa nadchodzi.",
+    "choices": [
+      { "text": "Czekaj na manifestację Świątyni.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_vanishing_temple" }
+    ]
+  },
+  {
+    "id": "phantom_temple_enter",
+    "npcId": "none",
+    "text": "Świątynia lśni w świetle błyskawic. Drzwi są otwarte, ale w środku czas wydaje się stać w miejscu.",
+    "choices": [
+      { "text": "Wejdź do środka.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_vanishing_temple" }
+    ]
+  },
+  {
+    "id": "mine_whisper_source",
+    "npcId": "none",
+    "text": "Szepty dobiegają ze szczeliny w skale. To nie ludzie – to same ściany kopalni pamiętają głosy tych, którzy tu zginęli.",
+    "choices": [
+      { "text": "Zamurować to miejsce (Cisza).", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_whispering_mine" }
+    ]
+  },
+  {
+    "id": "witch_swamp_choice",
+    "npcId": "none",
+    "text": "Szeptucha uśmiecha się, pokazując zęby z czarnego szkła. 'Daj mi swoje najpiękniejsze wspomnienie, a mgła się rozstąpi.'",
+    "choices": [
+      { "text": "Oddaj wspomnienie (Płacisz cenę).", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_swamp_witch" },
+      { "text": "Walcz z wiedźmą.", "targetNodeId": "end", "isCombatTrigger": true, "triggerEvent": "advance_quest", "triggerValue": "q_swamp_witch" }
+    ]
+  },
+  {
+    "id": "vampire_monk_dialogue",
+    "npcId": "monk",
+    "text": "Brat Tomasz nie pije wina... on pije tylko czerwony atrament z Kroniki. A potem Kronika staje się pusta.",
+    "choices": [
+      { "text": "Znajdź brata Tomasza.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_monastery_bloodsucker" }
+    ]
+  },
+  {
+    "id": "mist_child_final",
+    "npcId": "peasant",
+    "text": "Dziecko stoi w centrum mgły i płacze czystym światłem. Tam, gdzie spadają jego łzy, rzeczywistość pęka.",
+    "choices": [
+      { "text": "Pociesz dziecko (Stabilizacja).", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_mist_child" },
+      { "text": "Wygasz manifestację (Zniszczenie).", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_mist_child" }
+    ]
+  },
+  {
+    "id": "talking_dog_revelation",
+    "npcId": "none",
+    "text": "Pies siada i mówi ludzkim głosem: 'Jesteś tylko pionkiem w grze, której zasady zmieniają się w trakcie rzutu kością.'",
+    "choices": [
+      { "text": "Wiem o tym.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_talking_dog" }
+    ]
+  },
+  {
+    "id": "undying_mother_end",
+    "npcId": "none",
+    "text": "Gdy artefakt dotyka jej czoła, czas w końcu dogania jej ciało. 'Dziękuję...', szepcze, rozsypując się w pył.",
+    "choices": [
+      { "text": "Odpocznij w pokoju.", "targetNodeId": "end", "triggerEvent": "complete_quest", "triggerValue": "q_undying_mother" }
+    ]
+  },
+  {
+    "id": "soul_sync_ritual",
+    "npcId": "none",
+    "text": "Dwie dusze w jednym ciele zaczynają wibrować z tą samą częstotliwością. Harmonia powraca.",
+    "choices": [
+      { "text": "Zakończ rytuał.", "targetNodeId": "end", "triggerEvent": "complete_quest", "triggerValue": "q_two_soul_child" }
+    ]
+  },
+  {
+    "id": "lost_squad_interrogation",
+    "npcId": "guard",
+    "text": "Twierdzą, że wyszli z obozu wczoraj. Ale ich mundury są z czasów Pierwszej Krwi.",
+    "choices": [
+      { "text": "Znajdź lukę w ich zeznaniach.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_lost_squad" }
+    ]
+  },
+  {
+    "id": "demon_shadow_truth",
+    "npcId": "merchant",
+    "text": "Widzisz to? Ich cienie mają rogi i ogony. Oni nie są klientami – oni są strażnikami Twojego więzienia.",
+    "choices": [
+      { "text": "Teraz to widzę.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_demon_merchant" }
+    ]
+  },
+  {
+    "id": "brother_fate_choice",
+    "npcId": "peasant",
+    "text": "On ma Twoje oczy, ale patrzy przez nie coś obcego. Czy to wciąż Twój brat?",
+    "choices": [
+      { "text": "Przyjmij go takim, jakim jest.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_returned_brother" },
+      { "text": "Pozwól mu odejść z powrotem do mgły.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_returned_brother" }
+    ]
+  },
+  {
+    "id": "village_judge_start",
+    "npcId": "peasant",
+    "text": "Wybieraj, Kotwico. Jeden musi zginąć, by reszta mogła żyć. Takie jest prawo stabilności.",
+    "choices": [
+      { "text": "Wysłuchaj obu stron.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_village_judgment" }
+    ]
+  },
+  {
+    "id": "village_judge_final",
+    "npcId": "peasant",
+    "text": "Twój wyrok został zapisany w Kronice. Niech krew spłynie na fundamenty.",
+    "choices": [
+      { "text": "Wykonaj wyrok.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_village_judgment" }
+    ]
+  },
+  {
+    "id": "dream_world_enter",
+    "npcId": "none",
+    "text": "Rzeczywistość rozpływa się w kolorach akwareli. Jesteś w Świecie Snów.",
+    "choices": [
+      { "text": "Odszukaj Złodzieja.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_dream_thief" }
+    ]
+  },
+  {
+    "id": "faceless_restore",
+    "npcId": "none",
+    "text": "Gdy lustrzany odłamek dotyka pustki w miejscu twarzy, rysy wędrowca zaczynają się formować. 'W końcu... widzę siebie.'",
+    "choices": [
+      { "text": "Twoja podróż dobiegła końca.", "targetNodeId": "end", "triggerEvent": "complete_quest", "triggerValue": "q_faceless_wanderer" }
+    ]
+  },
+  {
+    "id": "jester_interact",
+    "npcId": "none",
+    "text": "Błazen tańczy na krawędzi murów obronnych. 'Chcesz znać sekret Dowódcy? To kosztuje więcej niż złoto – kosztuje zdrowy rozsądek.'",
+    "choices": [
+      { "text": "Powiedz mi wszystko.", "targetNodeId": "end", "triggerEvent": "complete_quest", "triggerValue": "q_jester_laugh" }
+    ]
+  },
+  {
+    "id": "verdict_runes",
+    "npcId": "none",
+    "text": "Runy układają się w słowo: 'REBOOT'. Ale nie restart świata, lecz restart Twojej roli w nim.",
+    "choices": [
+      { "text": "Zrozum kod.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_verdict_1" }
+    ]
+  },
+  {
+    "id": "tribunal_hall_start",
+    "npcId": "none",
+    "text": "Sala jest pełna posągów sędziów. Wszystkie głowy obracają się w Twoją stronę w tej samej sekundzie.",
+    "choices": [
+      { "text": "Przyjmij wyrok.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_verdict_4" }
+    ]
+  },
+  {
+    "id": "verdict_final_choice",
+    "npcId": "none",
+    "text": "Stoisz przed ostatecznym wyborem. Czy zostaniesz częścią Szyfru, czy zniszczysz Kronikę raz na zawsze?",
+    "choices": [
+      { "text": "Zniszcz Kronikę (Koniec wszystkiego).", "targetNodeId": "end", "triggerEvent": "complete_quest", "triggerValue": "q_verdict_5" },
+      { "text": "Stań się Sędzią (Wieczna stabilność).", "targetNodeId": "end", "triggerEvent": "complete_quest", "triggerValue": "q_verdict_5" }
+    ]
+  },
+  {
+    "id": "witness_girl_dialogue",
+    "npcId": "peasant",
+    "text": "Widziałam Twoje oczy we mgle... były pełne cyfr i błyskawic. To Ty byłeś tym potworem.",
+    "choices": [
+      { "text": "To nie byłem ja.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_blood_2" }
+    ]
+  },
+  {
+    "id": "void_white_noise",
+    "npcId": "none",
+    "text": "Szum w uszach staje się zrozumiały. To nie jest dźwięk – to instrukcja obsługi Twojej własnej duszy.",
+    "choices": [
+      { "text": "Przyswój instrukcję.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_void_whisper" }
+    ]
+  },
+  {
+    "id": "ledger_signing",
+    "npcId": "none",
+    "text": "Pióro skryby jest gorące. Gdy stawiasz swój znak na Ledgerze, czujesz, jak Twoje instanceId zostaje na zawsze wyryte w pamięci trwałej.",
+    "choices": [
+      { "text": "Zatwierdzam protokół.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_lost_scribe" }
+    ]
+  },
+  {
+    "id": "aelion_start",
+    "npcId": "aelion",
+    "text": "Witaj, Kotwico. Widzę w Twoich oczach odbicie Szyfru, którego inni nie potrafią dostrzec. Boreas jest tylko pęknięciem w czymś większym. Czy szukasz prawdy, czy tylko przetrwania?",
+    "choices": [
+      {
+        "text": "Szukam prawdy o tym świecie.",
+        "targetNodeId": "aelion_truth"
+      },
+      {
+        "text": "Tylko przetrwania. Reszta to obłęd.",
+        "targetNodeId": "aelion_survival"
+      }
+    ]
+  },
+  {
+    "id": "aelion_truth",
+    "npcId": "aelion",
+    "text": "Prawda jest bolesna. Boreas nie jest krajem, jest procesem. Każdy Twój krok zapisuje nową linię w Kronice, ale Skrybowie nie są Twoimi przyjaciółmi. Idź do Opactwa Ciszy, tam Ravenn szuka kogoś o Twoim potencjale.",
+    "choices": [
+      {
+        "text": "Zrozumiełem. (ZYSKAJ WIEDZĘ)",
+        "targetNodeId": "end",
+        "triggerEvent": "unlock_lore",
+        "triggerValue": "lore_aelion_vision"
+      }
+    ]
+  },
+  {
+    "id": "aelion_survival",
+    "npcId": "aelion",
+    "text": "Przetrwanie to też forma oporu. Ale pamiętaj – ten, kto tylko ucieka, w końcu zabraknie mu miejsca na mapie. Mgła w końcu dogoni każdego, kto nie ma odwagi spojrzeć w jej centrum.",
+    "choices": [
+      {
+        "text": "Będę o tym pamiętał.",
+        "targetNodeId": "end"
+      }
+    ]
+  },
+  {
+    "id": "silent_cellar",
+    "npcId": "monk",
+    "text": "Zstępujesz do piwnic Opactwa. Powietrze jest lodowate, a cisza dźwięczy w uszach jak rozproszony szum. Widzisz strefę buforową, gdzie wspomnienia mnichów zastygną w kryształowych fiolkach.",
+    "choices": [
+      { "text": "Zbadaj fiolki wspomnień.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_altar_silence" }
+    ]
+  },
+  {
+    "id": "burgrabia_bedroom",
+    "npcId": "noble",
+    "text": "Czekasz w mroku sypialni Burgrabiego. Deski podłogowe trzeszczą pod naciskiem czegoś, co porusza się po suficie. Cienie wyciągają ramiona w stronę Twojej broni.",
+    "choices": [
+      { "text": "Zasadź się na sufitowego pełzacza.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_house_shadows" }
+    ]
+  },
+  {
+    "id": "living_forest",
+    "npcId": "none",
+    "text": "Kora drzew unosi się i opada. Korzenie żyją własnym tętnem, a ziemia pod Twoimi stopami poddaje się jak miękka tkanka. Odnajdujesz pulsujący Węzeł Oddechowy.",
+    "choices": [
+      { "text": "Ustabilizuj tętno Węzła.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_breathing_forest" }
+    ]
+  },
+  {
+    "id": "broken_clockwork",
+    "npcId": "none",
+    "text": "Ruiny wieży kryją gigantyczne koła zębate, które obracają się w lewo. Każde tyknięcie wymazuje minione sekundy i przywraca stan poprzedni.",
+    "choices": [
+      { "text": "Zablokuj mechanizm czasem obecnym.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_backwards_clock" }
+    ]
+  },
+  {
+    "id": "mirror_lake",
+    "npcId": "none",
+    "text": "Tafle jeziora pokrywa gęsty atrament. Spoglądasz w dół i widzisz twarze z poprzednich iteracji gry. Jedno z odbić wyciąga dłoń i próbuje uchwycić Twój cień.",
+    "choices": [
+      { "text": "Przetrwaj konfrontację z odbiciem.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_mirror_lake" }
+    ]
+  },
+  {
+    "id": "paradox_convergence",
+    "npcId": "none",
+    "text": "Przestrzeń wokół zbiega się w trzech nakładających się płaszczyznach. Światło załamuje się wielokrotnie, a w centrum majaczy cień Trójwersyjnego Łowcy.",
+    "choices": [
+      { "text": "Ustal punkt zbieżności paradygmatu.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_triple_hunter" }
+    ]
+  },
+  {
+    "id": "misty_tracks",
+    "npcId": "none",
+    "text": "Ślady we mgle lśnią błękitną poświatą. Prowadzą głęboko w spowite czarnym szumem zarośla, gdzie słychać cichy płacz dziecka.",
+    "choices": [
+      { "text": "Idź za błękitnym blaskiem.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_mist_child" }
+    ]
+  },
+  {
+    "id": "old_relic",
+    "npcId": "none",
+    "text": "W gruzach starej latarni odnajdujesz mosiężny amulet wyryty znakami Szyfru. To Relikwia Zapomnienia, zdolna zamknąć niekończący się cykl istnienia.",
+    "choices": [
+      { "text": "Podnieś relikwię zapomnienia.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_undying_mother" }
+    ]
+  },
+  {
+    "id": "demon_lens",
+    "npcId": "merchant",
+    "text": "Przykładasz soczewkę do oka. Twarze przechodniów zamieniają się w czarne zarysy przetrwalników Echa. Szepczą między sobą w zakazanym kodzie.",
+    "choices": [
+      { "text": "Przeanalizuj ukryte kształty w tłumie.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_demon_merchant" }
+    ]
+  },
+  {
+    "id": "groom_records",
+    "npcId": "none",
+    "text": "Przeglądasz pożółkłe księgi małżeńskie. W miejscu podpisu pana młodego widnieje tylko czarna plama atramentu, która wciąż jest mokra.",
+    "choices": [
+      { "text": "Odkryj fałszerstwo w księdze.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_blood_dowry" }
+    ]
+  },
+  {
+    "id": "empty_apartment",
+    "npcId": "ravenn",
+    "text": "Mieszkanie Liry Voss zniknęło. Stoisz na idealnie gładkiej kamiennej płycie. W kącie dostrzegasz jednak dziennik ukryty w kieszeni czasowej.",
+    "choices": [
+      { "text": "Wybierz dziennik z kieszeni czasowej.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_verdict_2" }
+    ]
+  },
+  {
+    "id": "scribe_pen",
+    "npcId": "priest",
+    "text": "W najgłębszym archiwum Opactwa na kamiennym ołtarzu leży czarne Pióro Skryby. Gdy się do niego zbliżasz, atrament sam spływa na krawędź stołu.",
+    "choices": [
+      { "text": "Weź pióro skryby.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_lost_scribe" }
+    ]
+  },
+  {
+    "id": "cipher_pixel_investigate",
+    "npcId": "archivist",
+    "text": "Dotykasz czarnego kwadratu. Zamiast zimnej skały czujesz wibracje surowego kodu. Kwadrat emituje ciąg znaków: '0x00_PIXEL_ERROR'.",
+    "choices": [
+      { "text": "Odczytaj parametr i prześlij log.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_cipher_1" }
+    ]
+  },
+  {
+    "id": "cipher_comment_dialogue",
+    "npcId": "archivist",
+    "text": "Czytasz komentarz na marginesie: '// TODO: Usuń tę wioskę przed v1.0'. Postaci wokół Ciebie trącą nasycenie kolorów i zaczynają przezroczystość.",
+    "choices": [
+      { "text": "Usuń komentarz i zablokuj flagę kasowania.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_cipher_2" }
+    ]
+  },
+  {
+    "id": "cipher_cache_investigate",
+    "npcId": "archivist",
+    "text": "Stoisz w strefie podręcznej. Skrzynie wypełniają zapomniane miecze i pancerze z wersji alfa GrimReich.",
+    "choices": [
+      { "text": "Pobierz Zakazany Rdzeń Pamięci.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_cipher_3" }
+    ]
+  },
+  {
+    "id": "cipher_final_rewrite",
+    "npcId": "archivist",
+    "text": "Stoisz przed ołtarzem. Kod Szyfru pulsuje w powietrzu. Przycisk 'REWRITE' czeka na Twój dotyk.",
+    "choices": [
+      { "text": "Zatwierdź nową wersję rzeczywistości.", "targetNodeId": "end", "triggerEvent": "complete_quest", "triggerValue": "q_cipher_4" }
+    ]
+  },
+  {
+    "id": "monolith_depth_contact",
+    "npcId": "scholar",
+    "text": "Wsłuchujesz się w szum mosiężnej twarzy zastyganej w falach portu. 'Jestem pierwszą instalacją... nie wymazuj mnie...', szepcze głos.",
+    "choices": [
+      { "text": "Nawiąż stabilny kontakt z Kolosem.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_monolith_1" }
+    ]
+  },
+  {
+    "id": "monolith_heartbeat_locate",
+    "npcId": "scholar",
+    "text": "Rytmiczne uderzenia pod przełęczą wskazują miejsce ukrycia mosiężnego serca. Kamień wokół wycieka płynną miedzią.",
+    "choices": [
+      { "text": "Zlokalizuj punkt węzłowy tytana.", "targetNodeId": "end", "triggerEvent": "advance_quest", "triggerValue": "q_monolith_2" }
+    ]
+  },
+  {
+    "id": "monolith_final_bind",
+    "npcId": "scholar",
+    "text": "Głos Kolosa cichnie. Mosiężna masa wlewa się w fundamenty Kotwicy. 'Jestem związany...', brzmi ostatnie echo.",
+    "choices": [
+      { "text": "Zapisz uspokojenie tytana w Kronice.", "targetNodeId": "end", "triggerEvent": "complete_quest", "triggerValue": "q_monolith_4" }
+    ]
+  }
+]

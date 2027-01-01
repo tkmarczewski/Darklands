@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GrimReich</string>
+    <string name="btn_start_adventure">START ADVENTURE</string>
+    <string name="btn_continue_adventure">CONTINUE ADVENTURE</string>
+    <string name="btn_back">← BACK</string>
+    <string name="btn_understand">I UNDERSTAND</string>
+    <string name="btn_yes">YES</string>
+    <string name="btn_no">NO</string>
+    <string name="btn_return">RETURN</string>
+    <string name="btn_equip">EQUIP</string>
+    <string name="btn_equipped">EQUIPPED</string>
+    <string name="btn_use">USE</string>
+
+    <string name="menu_city">CITY</string>
+    <string name="menu_map">MAP</string>
+    <string name="menu_backpack">BACKPACK</string>
+    <string name="menu_quests">QUESTS</string>
+    <string name="menu_reputation">REPUTATION</string>
+    <string name="menu_saints">SAINTS</string>
+    <string name="menu_news">NEWS</string>
+    <string name="menu_transfer">TRANSFER</string>
+    <string name="menu_finale">FINALE</string>
+    <string name="menu_combat">COMBAT</string>
+
+    <string name="city_market">MARKET</string>
+    <string name="city_alchemy">ALCHEMY</string>
+    <string name="city_tavern">TAVERN</string>
+    <string name="city_temple">CHAPEL</string>
+    <string name="city_recruit">RECRUIT</string>
+
+    <string name="creator_title">HERO CREATION</string>
+    <string name="creator_name_hint">Hero name</string>
+    <string name="creator_profession">PROFESSION</string>
+    <string name="creator_points_prefix">Points to spend: </string>
+    <string name="creator_skills_title">SPECIALIZATIONS (CHOOSE 3)</string>
+
+    <string name="journal_title">CHRONICLES OF THE WORLD</string>
+    <string name="journal_empty">Your chronicles are silent. No attempts to repair reality have been made yet.</string>
+
+    <!-- Legacy Compatibility Strings -->
+    <string name="grimreich_mvp_prompt">System initializing...</string>
+    <string name="btn_quest">Quest</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_load">Load</string>
+
+    <!-- Main Menu hardcoded strings -->
+    <string name="main_title">GRIMREICH</string>
+    <string name="main_subtitle">Do Not Attempt to Adjust The Picture. We Are Controlling Transmission.</string>
+    <string name="btn_new_game">NEW ADVENTURE</string>
+    <string name="btn_no_session">CONTINUATION (NO SESSION)</string>
+    <string name="btn_exit">EXIT</string>
+    <string name="dev_label">DEV</string>
+
+    <!-- Chronicle Screen -->
+    <string name="chronicle_title">CHRONICLE ECHO</string>
+    <string name="chronicle_decode_prefix">DECODING REALITY: </string>
+    <string name="chronicle_decode_suffix">%</string>
+    <string name="chronicle_select_hint">Select an entry to delve into the knowledge of the Breach.</string>
+
+    <!-- Character Creator Screen -->
+    <string name="creator_header">HERO CREATION</string>
+    <string name="creator_stage_career">PROFESSION</string>
+    <string name="creator_stage_attributes">ATTRIBUTES</string>
+    <string name="creator_stage_skills">SPECIALIZATIONS</string>
+    <string name="creator_stage_lifepath">PATH</string>
+    <string name="btn_randomize_all">RANDOMIZE ALL</string>
+    <string name="btn_randomize">RANDOMIZE</string>
+    <string name="creator_select_path">CHOOSE PATH:</string>
+    <string name="creator_points_label">AVAILABLE POINTS</string>
+    <string name="btn_next">NEXT</string>
+    <string name="btn_finish">FINISH</string>
+    <string name="creator_lifepath_title">TIME ROOTING</string>
+    <string name="creator_lifepath_desc">You can spend years on additional training. Each cycle (5 years) will increase your skills but bring you closer to the threshold of mortality.</string>
+    <string name="creator_btn_train">TRAIN ( +5 YEARS )</string>
+    <string name="creator_error_age_limit">Biological endurance limit reached.</string>
+
+    <!-- Hub Screen -->
+    <string name="hub_title">CAMP</string>
+    <string name="hub_day">DAY %1$d</string>
+    <string name="hub_world_status">WORLD STATUS</string>
+    <string name="hub_news">CHRONICLE OF EVENTS:</string>
+    <string name="hub_party">YOUR PARTY</string>
+    <string name="hub_news_empty">The chronicle is silent...</string>
+    <string name="hub_location_unknown">Unknown Wasteland</string>
+    <string name="hub_btn_expedition">START EXPEDITION (%1$d)</string>
+    <string name="hub_btn_no_targets">NO TARGETS</string>
+
+    <!-- World Stability Messages -->
+    <string name="stability_high">Relative peace reigns in GrimReich, though the Mist never sleeps.</string>
+    <string name="stability_medium">Days seem shorter and shadows longer than they should be.</string>
+    <string name="stability_low">Afterimages and echoes become commonplace. People fear looking into mirrors.</string>
+    <string name="stability_critical">Reality crumbles before your eyes. You hear the static hum of code.</string>
+
+    <!-- Labels -->
+    <string name="label_party">PARTY</string>
+    <string name="label_stats">STATS</string>
+    <string name="label_combat">COMBAT</string>
+    <string name="label_character">CHARACTER</string>
+    <string name="label_backpack">BACKPACK</string>
+    <string name="label_weight_kg">%1$s kg</string>
+    <string name="label_age_years">ANCHOR AGE: %1$d years</string>
+    <string name="label_training_cycles">TRAINING CYCLES: %1$d</string>
+    <string name="label_hp_current">HP: %1$d/%2$d</string>
+    <string name="label_level_xp">LEVEL: %1$d | XP: %2$d/%3$d</string>
+
+    <!-- Language Selector -->
+    <string name="settings_language_title">SELECT LANGUAGE</string>
+    <string name="settings_language_close">CLOSE</string>
+    <string name="btn_language">LANGUAGE</string>
+
+    <!-- Tavern Screen -->
+    <string name="tavern_title">THE CRACKED MUG TAVERN</string>
+    <string name="tavern_btn_rest">REST (50 G)</string>
+    <string name="tavern_btn_gossip">LISTEN TO GOSSIP</string>
+    <string name="tavern_btn_hire">LOOK FOR COMPANIONS</string>
+    <string name="tavern_btn_exit">LEAVE THE COUNTER</string>
+    <string name="tavern_gold">GOLD: %1$d G</string>
+
+    <!-- Market Screen -->
+    <string name="market_title">MARKET</string>
+    <string name="market_gold">Gold: %1$d</string>
+    <string name="market_sell_label">YOUR INVENTORY</string>
+    <string name="market_buy_label">FOR SALE</string>
+    <string name="market_btn_buy">BUY</string>
+    <string name="market_btn_sell">SELL</string>
+    <string name="market_price_format">%1$d G</string>
+
+    <!-- Inventory Screen -->
+    <string name="inventory_title">PARTY INVENTORY</string>
+    <string name="inventory_items_label">ITEMS</string>
+    <string name="inventory_btn_equip">EQUIP</string>
+    <string name="inventory_hp_format">HP: %1$d/%2$d</string>
+    <string name="inventory_stats_format">ATK: %1$d | DEF: %2$d</string>
+
+    <!-- Recruitment Screen -->
+    <string name="recruit_title">RECRUITMENT</string>
+    <string name="recruit_subtitle">Available mercenaries in this tavern</string>
+    <string name="recruit_empty">All mercenaries have been hired.</string>
+    <string name="recruit_btn_locked">LOCKED</string>
+    <string name="recruit_stats_format">STR:%1$d AGI:%2$d INT:%3$d END:%4$d</string>
+    <string name="recruit_hp_format">HP: %1$d · PER:%2$d CHA:%3$d PIE:%4$d</string>
+
+    <!-- Quest Journal -->
+    <string name="quest_journal_title">QUEST JOURNAL</string>
+    <string name="quest_journal_active">ACTIVE</string>
+    <string name="quest_journal_completed">COMPLETED</string>
+    <string name="quest_journal_empty_active">No active quests.</string>
+    <string name="quest_journal_empty_completed">No completed quests.</string>
+
+    <!-- Player Identity Screen -->
+    <string name="identity_title">HOW ARE YOU CALLED, WANDERER?</string>
+    <string name="identity_desc">This name belongs to you, not the hero. It will be recorded in the Chronicles of the World.</string>
+    <string name="identity_hint">YOUR NAME</string>
+
+    <!-- City Screen -->
+    <string name="city_btn_exit">RETURN TO CAMP</string>
+    <string name="city_residents_label">RESIDENTS:</string>
+    <string name="city_empty_residents">The streets are empty...</string>
+    <string name="city_quest_menu_title">SELECT QUEST</string>
+    <string name="city_quest_menu_empty">No active quests for this location.</string>
+    <string name="city_btn_no_quests">NO QUESTS</string>
+    <string name="city_btn_quests_count">QUESTS (%1$d)</string>
+
+    <!-- Ending Screen -->
+    <string name="ending_title">SESSION EPILOGUE</string>
+    <string name="ending_decision_label">YOUR DECISION, ANCHOR:</string>
+    <string name="ending_btn_ascend">ASCENSION</string>
+    <string name="ending_desc_ascend">Take control of the code and become a Scribe.</string>
+    <string name="ending_btn_reboot">REBOOT</string>
+    <string name="ending_desc_reboot">Reset the session and start anew with greater awareness.</string>
+    <string name="ending_btn_delete">DESTRUCTION</string>
+    <string name="ending_desc_delete">The world is an error. Let it be erased.</string>
+
+    <!-- Combat Screen -->
+    <string name="combat_btn_attack">ATTACK</string>
+    <string name="combat_btn_defend">DEFEND</string>
+    <string name="combat_btn_revision">REVISION</string>
+    <string name="combat_btn_overwrite">OVERWRITE</string>
+    <string name="hub_day_label">DAY</string>
+    <string name="hub_stability_label">STABILITY</string>
+    <string name="hub_chronicle_label">CHRONICLE</string>
+    <string name="hub_actions_label">ACTIONS</string>
+    <string name="hub_btn_to_city">TO CITY</string>
+    <string name="hub_btn_to_map">WORLD MAP</string>
+    <string name="hub_btn_to_expedition">EXPEDITION</string>
+
+    <!-- Expedition Screen -->
+    <string name="expedition_title">FIELD EXPLORATION</string>
+    <string name="expedition_aggression_high">AGGRESSION: HIGH</string>
+    <string name="expedition_logs_label">FIELD RECORDS</string>
+    <string name="expedition_btn_understand">I UNDERSTAND</string>
+    <string name="expedition_waiting_contact">WAITING FOR CONTACT</string>
+    <string name="expedition_active_objectives">ACTIVE OBJECTIVES</string>
+    <string name="expedition_no_objectives">No objectives.</string>
+    <string name="expedition_return_label">RETURN</string>
+    <string name="expedition_btn_retreat">RETREAT TO CAMP</string>
+    <string name="expedition_anchor_status">ANCHOR STATUS: STABLE | LOG RECORDING ACTIVE</string>
+    <string name="expedition_quest_level">LEVEL</string>
+
+    <!-- Ritual Screen -->
+    <string name="ritual_title">RITUAL OF ECHO</string>
+    <string name="ritual_desc">%1$s has crossed the boundary. His soul drifts in the Fracture. Do you dare pull it back?</string>
+    <string name="ritual_consequences_title">RESURRECTION CONSEQUENCES:</string>
+    <string name="ritual_consequence_stability">- World Stability: -15 (Era of Fracture approaches)</string>
+    <string name="ritual_consequence_corruption">- Hero Corruption: +20</string>
+    <string name="ritual_consequence_sanity">- Hero Sanity: -15</string>
+    <string name="ritual_consequence_cost">- Cost: 100 gold</string>
+    <string name="ritual_gold_status">YOUR GOLD: %1$d</string>
+    <string name="ritual_btn_perform">PERFORM ECHO RITUAL</string>
+    <string name="ritual_btn_sacrifice">LET HIM GO (PERMANENT DEATH)</string>
+    <string name="ritual_error_gold">Not enough gold (100 required).</string>
+    <string name="ritual_error_generic">Cannot perform ritual.</string>
+
+    <!-- World Map Screen -->
+    <string name="map_domain_label">DOMAIN: %1$s</string>
+    <string name="map_patron_label">PATRON: %1$s</string>
+    <string name="map_warning_unstable">!!! WARNING: COORDINATES UNSTABLE !!!</string>
+    <string name="map_btn_travel">SET OUT</string>
+    <string name="map_label_here">YOU ARE HERE</string>
+    <string name="map_label_current_location">(CURRENT LOCATION)</string>
+
+    <!-- City Screen V9 -->
+    <string name="city_manifest_label">CITY MANIFEST</string>
+    <string name="city_npcs_label">PRESENT NPCs:</string>
+    <string name="city_locations_label">LOCATIONS</string>
+    <string name="city_btn_market">MARKET</string>
+    <string name="city_btn_tavern">TAVERN</string>
+    <string name="city_btn_temple">TEMPLE</string>
+    <string name="city_btn_alchemy">ALCHEMIST</string>
+    <string name="city_btn_recruit">RECRUITMENT</string>
+    <string name="city_btn_quest_board">NOTICE BOARD</string>
+    <string name="city_btn_exit_city">EXIT CITY</string>
+    <string name="city_party_management_hint">PARTY MANAGEMENT AVAILABLE IN CAMP OR CHARACTER CARDS</string>
+
+    <!-- Alchemy Screen -->
+    <string name="alchemy_title">ALCHEMY CAULDRON</string>
+    <string name="alchemy_recipes_label">RECIPES</string>
+    <string name="alchemy_bench_label">WORKBENCH</string>
+    <string name="alchemy_ingredients_label">INGREDIENTS:</string>
+    <string name="alchemy_who_brews">WHO BREWS?</string>
+    <string name="alchemy_btn_brew">BREW POTION</string>
+    <string name="alchemy_select_recipe_hint">Select a recipe from the list.</string>
+
+    <!-- Character Details -->
+    <string name="detail_specializations">SPECIALIZATIONS</string>
+    <string name="detail_no_specializations">No unique proficiencies.</string>
+
+    <!-- Mastery Traits -->
+    <string name="mastery_knight">SWORD MASTER (+5 Attack)</string>
+    <string name="mastery_mercenary">WAR VETERAN (+5 Defense)</string>
+    <string name="mastery_scholar">CIPHER (Glitch Resistance)</string>
+    <string name="mastery_thief">SHADOW (Increased Dodge)</string>
+    <string name="mastery_alchemist">TRANSMUTATION MASTER (Stronger Potions)</string>
+    <string name="mastery_priest">HOLY WRATH (Stronger Prayers)</string>
+    <string name="mastery_generic">CRAFT MASTER</string>
+    <string name="saints_btn_pray">PRAY</string>
+    <string name="saints_btn_offer">MAKE AN OFFERING (%1$d G)</string>
+    <string name="saints_btn_cleanse">CLEANSE FROM DARKNESS</string>
+    <string name="tavern_label_local">LOCAL TAVERN</string>
+    <string name="tavern_label_echo">ECHO OF CONVERSATIONS</string>
+    <string name="tavern_label_interactions">INTERACTIONS</string>
+    <string name="tavern_label_exit">EXIT</string>
+    <string name="tavern_log_default">The air is thick with smoke and old tales.</string>
+    <string name="tavern_btn_hire_mercs">RECRUIT MERCENARIES</string>
+    <string name="tavern_btn_return_city">RETURN TO CITY</string>
+    <string name="city_label_region">REGION: NORTH</string>
+    <string name="city_quest_board_title">۞ NOTICE BOARD ۞</string>
+    <string name="city_label_location">LOCATION: %1$s</string>
+    <string name="city_label_reward">REWARD: %1$d G</string>
+    <string name="city_btn_back_city">RETURN TO CITY</string>
+    <string name="expedition_label_anomaly">ANOMALY DETECTED</string>
+    <string name="expedition_label_interaction_required">INTERACTION REQUIRED:</string>
+    <string name="expedition_log_sensor">> Sensors detecting anomalies in the mist structure...</string>
+    <string name="time_morning">MORNING</string>
+    <string name="time_midday">MIDDAY</string>
+    <string name="time_afternoon">AFTERNOON</string>
+    <string name="time_dusk">DUSK</string>
+    <string name="time_evening">EVENING</string>
+    <string name="time_midnight">MIDNIGHT</string>
+    <string name="time_deep_night">DEEP NIGHT</string>
+    <string name="quest_status_ready">۞ STATUS: READY TO TURN IN</string>
+    <string name="quest_label_objective">OBJECTIVE: %1$s</string>
+    <string name="market_empty">EMPTY POUCHES</string>
+    <string name="exit_dialog_title">EXIT TO MENU</string>
+    <string name="exit_dialog_cancel">STAY</string>
+    <string name="label_status">STATUS</string>
+    <string name="market_label_title">MARKET: %1$s</string>
+    <string name="market_label_inventory">YOUR SUPPLIES</string>
+    <string name="market_label_goods">LOCAL GOODS</string>
+    <string name="market_label_info">INFORMATION</string>
+    <string name="market_log_waiting">> The merchant is waiting for your decision.</string>
+    <string name="market_label_warning">WARNING: %1$s</string>
+    <string name="quest_return_to">Return to: %1$s</string>
+    <string name="stat_str">STRENGTH</string>
+    <string name="stat_agi">AGILITY</string>
+    <string name="stat_int">INTELLIGENCE</string>
+    <string name="stat_per">PERCEPTION</string>
+    <string name="stat_end">ENDURANCE</string>
+    <string name="stat_cha">CHARISMA</string>
+    <string name="stat_pie">PIETY</string>
+    <string name="gold_format">%1$d G</string>
+    <string name="temple_label_title">CHAPEL OF PURE LIGHT</string>
+    <string name="temple_label_faith">FAITH: %1$d</string>
+    <string name="temple_label_log">SOUL JOURNAL</string>
+    <string name="temple_label_status">SPIRITUAL STATE</string>
+    <string name="temple_label_rituals">RITUALS</string>
+    <string name="temple_log_default">The silence of the chapel soothes tired minds.</string>
+    <string name="temple_warning_negotiate">WARNING: Bargaining with higher powers violates reality stability.</string>
+    <string name="temple_btn_offering">MAKE AN OFFERING (%1$d G)</string>
+    <string name="temple_btn_cancel_deal">CANCEL DEAL</string>
+    <string name="temple_btn_exit">LEAVE CHAPEL</string>
+    <string name="temple_label_dead">FALLEN</string>
+    <string name="temple_label_sanity">SANITY: %1$d%%</string>
+    <string name="temple_btn_resurrect">RESURRECT</string>
+    <string name="temple_btn_negotiate">BARGAIN</string>
+    <string name="log_label_title">EVENT LOG</string>
+    <string name="log_empty">The log is silent. Your deeds have not been recorded yet.</string>
+    <string name="log_label_day">DAY %1$d</string>
+    <string name="log_label_important">IMPORTANT</string>
+
+    <!-- Combat Stances & Synergies -->
+    <string name="combat_stance_title">TACTICAL STANCE</string>
+    <string name="combat_stance_balanced">Balanced</string>
+    <string name="combat_stance_aggressive">Assault (+20%% ATK)</string>
+    <string name="combat_stance_defensive">Bastion (+25%% DEF)</string>
+    <string name="combat_stance_echo">Echo Resonance</string>
+    <string name="combat_synergies_title">PARTY SYNERGY:</string>
+
+    <!-- Campfire Rest -->
+    <string name="hub_btn_campfire">CAMPFIRE REST (20 G)</string>
+    <string name="hub_campfire_log_rest">Rested at the campfire. Restored party HP and Sanity.</string>
+</resources>
