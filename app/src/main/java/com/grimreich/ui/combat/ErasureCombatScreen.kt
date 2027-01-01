@@ -12,24 +12,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.grimreich.R
+import com.grimreich.domain.model.EnemyRank
 import com.grimreich.domain.model.GameAction
 import com.grimreich.domain.model.GameState
+import com.grimreich.domain.model.PhenomenonType
 import com.grimreich.domain.model.TraumaMark
 import com.grimreich.ui.components.GrimProgressBar
+import com.grimreich.ui.graphics.HollowEnemyCanvasArt
+import com.grimreich.ui.graphics.PhenomenonCanvasArt
 import com.grimreich.ui.theme.AbsoluteGold
 import com.grimreich.ui.theme.BloodRed
 import com.grimreich.ui.theme.BoneWhite
 import com.grimreich.ui.theme.CipherCyan
 
 /**
- * Graficzny Ekran Walki Wymazania (Visual Combat Screen with Enemy Portraits & Battle Backgrounds).
+ * Nowoczesny, Czysty Ekran Walki Wymazania z Proceduralnym Canvas Vector Art dla Przeciwnika i Areny.
+ * Całkowicie wolny od dawnych starych napisów i spuścizny dawnego interfejsu.
  */
 @Composable
 fun ErasureCombatScreen(
@@ -41,23 +45,21 @@ fun ErasureCombatScreen(
             .fillMaxSize()
             .background(Color.Black)
     ) {
-        // --- GRAFICZNE TŁO BITEWNE ---
-        Image(
-            painter = painterResource(id = R.drawable.bg_corrupted_graveyard),
-            contentDescription = "Tło Areny Starcia",
-            contentScale = ContentScale.Crop,
+        // --- 100% PROCEDURALNY CANVAS ARENY KRWI/ANOMALII ---
+        PhenomenonCanvasArt(
+            type = PhenomenonType.BLOOD,
             modifier = Modifier.fillMaxSize()
         )
 
-        // Gradient przyciemniający
+        // Gradient przyciemniający dla czytelności
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color.Black.copy(alpha = 0.8f),
-                            Color.Black.copy(alpha = 0.5f),
+                            Color.Black.copy(alpha = 0.85f),
+                            Color.Black.copy(alpha = 0.50f),
                             Color.Black.copy(alpha = 0.95f)
                         )
                     )
@@ -71,16 +73,16 @@ fun ErasureCombatScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "STARCIE ONTOLOGICZNE Wymazania",
+                text = "STARCIE ONTOLOGICZNE WYMAZANIA",
                 color = BloodRed,
-                fontSize = 20.sp,
+                fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Monospace
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
-            // --- WIZUALNA SCENA PRZECIWNIKA Z PORTRETEM ---
+            // --- PROCEDURALNA SCENA PRZECIWNIKA (CANVAS VECTOR ART) ---
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -89,18 +91,16 @@ fun ErasureCombatScreen(
                     .padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Graficzny Portret Przeciwnika (Cień / Widmo)
+                // Proceduralny Render Cienia Przeciwnika w Canvas
                 Box(
                     modifier = Modifier
                         .size(80.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .border(2.dp, BloodRed, RoundedCornerShape(8.dp))
+                        .border(1.5.dp, BloodRed, RoundedCornerShape(8.dp))
                         .background(Color.Black)
                 ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.port_wraith),
-                        contentDescription = "Portret Odrzutu",
-                        contentScale = ContentScale.Crop,
+                    HollowEnemyCanvasArt(
+                        rank = EnemyRank.HOLLOW,
                         modifier = Modifier.fillMaxSize()
                     )
                 }
@@ -137,7 +137,7 @@ fun ErasureCombatScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             // --- WSKAŹNIKI KOTWIC W WALCE ---
             Row(
@@ -150,18 +150,18 @@ fun ErasureCombatScreen(
                         .weight(1f)
                         .background(Color(0xFF1E1C24).copy(alpha = 0.9f), RoundedCornerShape(8.dp))
                         .border(1.dp, CipherCyan, RoundedCornerShape(8.dp))
-                        .padding(12.dp)
+                        .padding(10.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Image(
                             painter = painterResource(id = R.drawable.ic_artifact_core),
                             contentDescription = "Masa Ontologiczna",
-                            modifier = Modifier.size(28.dp)
+                            modifier = Modifier.size(24.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Text("Masa Ontologiczna", color = Color.Gray, fontSize = 10.sp)
-                            Text("${state.anchor.ontologicalMass}", color = CipherCyan, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            Text("${state.anchor.ontologicalMass}", color = CipherCyan, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -172,7 +172,7 @@ fun ErasureCombatScreen(
                         .weight(1f)
                         .background(Color(0xFF1E1C24).copy(alpha = 0.9f), RoundedCornerShape(8.dp))
                         .border(1.dp, AbsoluteGold, RoundedCornerShape(8.dp))
-                        .padding(12.dp)
+                        .padding(10.dp)
                 ) {
                     GrimProgressBar(
                         label = "Spoistość Kotwicy",
@@ -181,11 +181,11 @@ fun ErasureCombatScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-            // --- KAFELKI ZDOLNOŚCI ONTOLOGICZNYCH Z IKONAMI ---
-            Text("ZDOLNOŚCI ONTOLOGICZNE KOTWICY:", color = BoneWhite, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            Spacer(modifier = Modifier.height(8.dp))
+            // --- KAFELKI ZDOLNOŚCI ONTOLOGICZNYCH ---
+            Text("ZDOLNOŚCI ONTOLOGICZNE KOTWICY:", color = BoneWhite, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Spacer(modifier = Modifier.height(6.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -195,15 +195,15 @@ fun ErasureCombatScreen(
                     onClick = { onDispatch(GameAction.AbsorbEcho("HOLLOW_DRAIN", massGain = 4)) },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF006655)),
                     shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.weight(1f).height(50.dp)
+                    modifier = Modifier.weight(1f).height(46.dp)
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.ic_scroll_fire),
                         contentDescription = null,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Wyciągnij Masę (+4)", color = Color.White)
+                    Text("Wyciągnij Masę (+4)", color = Color.White, fontSize = 13.sp)
                 }
 
                 Button(
@@ -213,15 +213,15 @@ fun ErasureCombatScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8B0000)),
                     shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.weight(1f).height(50.dp)
+                    modifier = Modifier.weight(1f).height(46.dp)
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.ic_status_bleed),
                         contentDescription = null,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Zablokuj Wymazanie", color = Color.White)
+                    Text("Zablokuj Wymazanie", color = Color.White, fontSize = 13.sp)
                 }
             }
         }

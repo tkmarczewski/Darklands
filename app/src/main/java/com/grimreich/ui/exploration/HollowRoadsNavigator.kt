@@ -11,12 +11,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.grimreich.domain.model.Phenomenon
 import com.grimreich.domain.model.PhenomenonType
+import com.grimreich.ui.graphics.PhenomenonCanvasArt
 
 /**
  * Główna lista 7 Fenomenów Pęknięcia w Kanonie GrimReich.
@@ -48,7 +50,8 @@ fun calculatePhenomenonInstability(phenomenon: Phenomenon, globalStability: Floa
 }
 
 /**
- * Interaktywny Nawigator Pustych Dróg (HollowRoadsNavigator).
+ * Interaktywny Nawigator Pustych Dróg z Czystymi Wektorami Canvas (HollowRoadsNavigator).
+ * Całkowicie wolny od dawnych starych grafiki z wtopionym tekstem!
  */
 @Composable
 fun HollowRoadsNavigator(
@@ -58,8 +61,8 @@ fun HollowRoadsNavigator(
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        Text("7 FENOMENÓW PĘKNIĘCIA (NAWIGATOR STREF):", color = Color.Gray, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-        Spacer(modifier = Modifier.height(6.dp))
+        Text("7 FENOMENÓW PĘKNIĘCIA (NAWIGATOR STREF):", color = Color.Gray, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Spacer(modifier = Modifier.height(4.dp))
 
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
@@ -77,23 +80,46 @@ fun HollowRoadsNavigator(
 
                 Box(
                     modifier = Modifier
-                        .background(if (isActive) Color(0xFF2E1018) else Color(0xFF1E1C24), RoundedCornerShape(6.dp))
-                        .border(1.dp, borderColor, RoundedCornerShape(6.dp))
+                        .width(120.dp)
+                        .height(64.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .border(
+                            width = if (isActive) 2.dp else 1.dp,
+                            color = borderColor,
+                            shape = RoundedCornerShape(6.dp)
+                        )
                         .clickable(enabled = isDiscovered) { onSelectPhenomenon(phenomenon) }
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    contentAlignment = Alignment.Center
                 ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    // Proceduralny Canvas Render Art bez tekstu
+                    PhenomenonCanvasArt(
+                        type = phenomenon.type,
+                        modifier = Modifier.fillMaxSize()
+                    )
+
+                    // Nakładka przyciemniająca
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(if (isActive) Color.Red.copy(alpha = 0.25f) else Color.Black.copy(alpha = 0.5f))
+                    )
+
+                    // Czysty tekst dynamiczny wygenerowany przez Compose
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(6.dp),
+                        verticalArrangement = Arrangement.SpaceBetween
+                    ) {
                         Text(
                             text = phenomenon.name,
                             color = if (isDiscovered) Color.White else Color.Gray,
-                            fontSize = 12.sp,
+                            fontSize = 11.sp,
                             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal
                         )
                         Text(
                             text = if (isDiscovered) "ODBLOKOWANA" else "ZABLOKOWANA",
                             color = if (isActive) Color(0xFFFF5252) else Color.DarkGray,
-                            fontSize = 10.sp
+                            fontSize = 9.sp
                         )
                     }
                 }
