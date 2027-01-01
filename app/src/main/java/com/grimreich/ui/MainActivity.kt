@@ -1,32 +1,25 @@
 package com.grimreich.ui
 
 import android.os.Bundle
-import android.view.View
-import android.view.WindowInsets
-import android.view.WindowInsetsController
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.compose.runtime.collectAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.grimreich.ui.main.GameNavHost
-import com.grimreich.ui.main.GameRootViewModel
-import com.grimreich.ui.main.components.ExitConfirmationDialog
-import com.grimreich.ui.shared.DevMenuOverlay
-import com.grimreich.core.GameBootstrapper
-import com.grimreich.core.LanguageManager
+import com.grimreich.ui.codex.LedgerCodexScreen
+import com.grimreich.ui.combat.ErasureCombatScreen
+import com.grimreich.ui.exploration.HollowRoadsScreen
 import com.grimreich.ui.theme.GrimTheme
-import com.grimreich.systems.AudioEngine
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : LocalizedActivity() {
-    @Inject lateinit var audioEngine: AudioEngine
-    @Inject lateinit var gameRepository: com.grimreich.core.GameRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,36 +32,50 @@ class MainActivity : LocalizedActivity() {
 
         setContent {
             GrimTheme {
-                val rootViewModel: GameRootViewModel = hiltViewModel()
-                val mode = rootViewModel.mode.collectAsState().value
-                
-                val showExitDialog = rootViewModel.showExitConfirmation.collectAsState().value
-
-                if (showExitDialog) {
-                    ExitConfirmationDialog(
-                        onConfirm = { rootViewModel.confirmExitToMainMenu() },
-                        onDismiss = { rootViewModel.setExitConfirmationVisible(false) }
-                    )
-                }
-
-                // --- SYSTEM BACK HANDLER ---
-                // If we are in Main Menu, let the system handle it (exit app).
-                // Otherwise, show confirmation dialog.
-                BackHandler(enabled = mode != com.grimreich.ui.main.GameScreenMode.main_menu) {
-                    android.util.Log.d("TRIBUNAL", "Back action: requesting exit confirmation.")
-                    rootViewModel.setExitConfirmationVisible(true)
-                }
-
-                DevMenuOverlay(root = rootViewModel) {
-                    GameNavHost(root = rootViewModel)
-                }
+                RealGrimReichApp()
             }
         }
     }
+}
 
-    override fun onDestroy() {
-        audioEngine.release()
-        gameRepository.close()
-        super.onDestroy()
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun RealGrimReichApp(
+    viewModel: OntologicalGameViewModel = hiltViewModel()
+) {
+    val state = viewModel.uiState.collectAsState().value
+    var currentTab by remember { mutableStateOf(0) }
+
+    Scaffold(
+        bottomBar = {
+            NavigationBar(containerColor = Color(0xFF14131A)) {
+                NavigationBarItem(
+                    selected = currentTab == 0,
+                    onClick = { currentTab = 0 },
+                    label = { Text("Puste Drogi", color = if (currentTab == 0) Color(0xFF00FFCC) else Color.Gray) },
+                    icon = {}
+                )
+                NavigationBarItem(
+                    selected = currentTab == 1,
+                    onClick = { currentTab = 1 },
+                    label = { Text("Starcie Wymazania", color = if (currentTab == 1) Color(0xFFFF5252) else Color.Gray) },
+                    icon = {}
+                )
+                NavigationBarItem(
+                    selected = currentTab == 2,
+                    onClick = { currentTab = 2 },
+                    label = { Text("Rejestr Prawdy", color = if (currentTab == 2) Color(0xFFD4AF37) else Color.Gray) },
+                    icon = {}
+                )
+            }
+        }
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding)) {
+            when (currentTab) {
+                0 -> HollowRoadsScreen(state = state, onDispatch = viewModel::dispatch)
+                1 -> ErasureCombatScreen(state = state, onDispatch = viewModel::dispatch)
+                2 -> LedgerCodexScreen(state = state, onDispatch = viewModel::dispatch)
+            }
+        }
     }
 }

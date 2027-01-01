@@ -20,7 +20,7 @@
 
         <!-- SINGLE ACTIVITY ROOT: ALL GAMEPLAY HAPPENS HERE -->
         <activity android:name=".ui.MainActivity"
-            android:exported="false"
+            android:exported="true"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:screenOrientation="landscape">
         </activity>
