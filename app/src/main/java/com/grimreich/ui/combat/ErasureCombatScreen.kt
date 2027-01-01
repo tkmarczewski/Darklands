@@ -55,7 +55,7 @@ fun ErasureCombatScreen(
                 modifier = Modifier.padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text("CIEŃ ODZIARANY Z NAZWY", color = Color.White, fontWeight = FontWeight.Bold)
+                Text("CIEŃ ODARTY Z TOŻSAMOŚCI", color = Color.White, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(8.dp))
                 Text("Pociąga Masę Ontologiczną z gracza", color = Color.LightGray, fontSize = 12.sp)
             }
