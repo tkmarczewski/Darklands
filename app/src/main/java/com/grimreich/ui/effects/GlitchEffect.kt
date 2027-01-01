@@ -12,6 +12,15 @@ import androidx.compose.ui.unit.IntOffset
 import kotlin.random.Random
 
 /**
+ * Oblicza intensywność zakłóceń (Glitch Intensity) na podstawie Spoistości Kotwicy i Świadomości Szyfru.
+ */
+fun calculateGlitchIntensity(stability: Float, metaAwareness: Int): Float {
+    val stabilityFactor = if (stability < 30f) (30f - stability) / 10f else 0f
+    val metaFactor = metaAwareness * 0.5f
+    return (stabilityFactor + metaFactor).coerceIn(0f, 5f)
+}
+
+/**
  * Applies a visual "reality glitch" effect to a Composable.
  * Uses jitter (shaking) and optional blur on API 31+.
  * PERFORMANCE OPTIMIZED: Random calls are cached per tick.

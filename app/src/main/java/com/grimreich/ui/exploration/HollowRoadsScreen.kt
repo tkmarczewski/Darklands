@@ -6,7 +6,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
@@ -15,8 +14,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.grimreich.domain.model.GameAction
 import com.grimreich.domain.model.GameState
-import com.grimreich.domain.model.Phenomenon
-import com.grimreich.domain.model.PhenomenonType
+import com.grimreich.ui.components.GrimCard
+import com.grimreich.ui.components.GrimProgressBar
+import com.grimreich.ui.effects.calculateGlitchIntensity
+import com.grimreich.ui.effects.glitchEffect
+import com.grimreich.ui.theme.AbsoluteGold
+import com.grimreich.ui.theme.BoneWhite
+import com.grimreich.ui.theme.CipherCyan
 
 /**
  * Ekran Podróży po Pustych Drogach (Hollow Roads Screen).
@@ -27,16 +31,20 @@ fun HollowRoadsScreen(
     state: GameState,
     onDispatch: (GameAction) -> Unit
 ) {
+    val glitchIntensity = calculateGlitchIntensity(state.anchor.stability, state.anchor.metaAwareness)
+    val isGlitchActive = glitchIntensity > 0.5f
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFF0F0E13))
+            .glitchEffect(active = isGlitchActive, intensity = glitchIntensity)
             .padding(16.dp)
     ) {
         // --- NAGŁÓWEK KOTWICY ---
         Text(
             text = "KOTWICA: ${state.anchor.name.uppercase()}",
-            color = Color(0xFFD4AF37),
+            color = AbsoluteGold,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             fontFamily = FontFamily.Monospace
@@ -52,70 +60,54 @@ fun HollowRoadsScreen(
         // --- PASKI STATYSTYK ONTOLOGICZNYCH ---
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1C24)),
-                modifier = Modifier.weight(1f).padding(end = 4.dp)
-            ) {
-                Column(modifier = Modifier.padding(8.dp)) {
-                    Text("Masa Ontologiczna", color = Color.Gray, fontSize = 12.sp)
-                    Text("${state.anchor.ontologicalMass}", color = Color(0xFF4CAF50), fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                }
+            GrimCard(title = "MASA ONTOLOGICZNA", modifier = Modifier.weight(1f)) {
+                Text("${state.anchor.ontologicalMass}", color = CipherCyan, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             }
 
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1C24)),
-                modifier = Modifier.weight(1f).padding(start = 4.dp)
-            ) {
-                Column(modifier = Modifier.padding(8.dp)) {
-                    Text("Spoistość Kotwicy", color = Color.Gray, fontSize = 12.sp)
-                    Text("${state.anchor.stability.toInt()}%", color = Color(0xFF03A9F4), fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // --- REGION / FENOMEN ---
-        Card(
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF262330)),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(12.dp)) {
-                Text(
-                    text = "AKTYWNY FENOMEN: ${state.world.activePhenomenon.name.uppercase()}",
-                    color = Color(0xFFFF5252),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = state.world.activePhenomenon.description,
-                    color = Color(0xFFCCCCCC),
-                    fontSize = 13.sp
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "Globalna Stabilność: ${state.world.globalStability.toInt()}%",
-                    color = if (state.isCollapsing) Color.Red else Color.Green,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold
+            GrimCard(title = "SPOISTOŚĆ KOTWICY", modifier = Modifier.weight(1f)) {
+                GrimProgressBar(
+                    label = "Spoistość",
+                    value = state.anchor.stability
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        // --- AKCJE ONTOLOGICZNE ---
-        Text("AKCJE PODRÓŻY POMIĘDZY WERSJAMI:", color = Color.Gray, fontSize = 12.sp)
+        // --- NAWIGATOR 7 FENOMENÓW ---
+        HollowRoadsNavigator(
+            activeType = state.world.activePhenomenon.type,
+            discoveredTypes = state.world.discoveredPhenomena,
+            onSelectPhenomenon = { p -> onDispatch(GameAction.SwitchPhenomenon(p)) }
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // --- AKTYWNY REGION ---
+        GrimCard(title = "AKTYWNY FENOMEN: ${state.world.activePhenomenon.name}") {
+            Text(state.world.activePhenomenon.description, color = BoneWhite, fontSize = 13.sp)
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Globalna Stabilność: ${state.world.globalStability.toInt()}%",
+                color = if (state.isCollapsing) Color.Red else Color.Green,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // --- AKCJE PODRÓŻY ---
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Button(
                 onClick = { onDispatch(GameAction.AdvanceOntologicalTick) },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3F51B5)),
-                modifier = Modifier.weight(1f).padding(end = 4.dp)
+                modifier = Modifier.weight(1f)
             ) {
                 Text("Krok (Tick)")
             }
@@ -123,34 +115,15 @@ fun HollowRoadsScreen(
             Button(
                 onClick = { onDispatch(GameAction.AbsorbEcho("ECHO_ROZPADU", 3)) },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF009688)),
-                modifier = Modifier.weight(1f).padding(start = 4.dp)
+                modifier = Modifier.weight(1f)
             ) {
                 Text("Wchłoń Echo (+3)")
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        Button(
-            onClick = {
-                val nextPhenomenon = Phenomenon(
-                    id = "P_BLOOD",
-                    name = "Krew Cierpienia",
-                    type = PhenomenonType.BLOOD,
-                    decayRate = 1.0f,
-                    description = "Wojna i cierpienie materii jako jedyny sposób na poczucie ciężaru bytu."
-                )
-                onDispatch(GameAction.SwitchPhenomenon(nextPhenomenon))
-            },
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8B0000)),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Przejdź do Równin Koronnych (Krew)")
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // --- LOG ETERNAL ---
+        // --- LOG REJESTRU ---
         Text("LOG REJESTRU TRYBUNAŁU:", color = Color.Gray, fontSize = 12.sp)
         LazyColumn(
             modifier = Modifier
@@ -162,7 +135,7 @@ fun HollowRoadsScreen(
             items(state.eternalLog.takeLast(10).reversed()) { logLine ->
                 Text(
                     text = "> $logLine",
-                    color = Color(0xFF00FFCC),
+                    color = CipherCyan,
                     fontSize = 11.sp,
                     fontFamily = FontFamily.Monospace
                 )
