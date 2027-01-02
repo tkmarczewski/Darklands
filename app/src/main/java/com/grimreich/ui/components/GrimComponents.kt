@@ -234,7 +234,8 @@ fun GrimProgressBar(
 
 /**
  * Manometr Niestabilności Szyfru z obracaną mosiężną igłą (AnalogGaugeMeter).
- * PUNKT ZACZEPIENIA / OBROTU: Środkowy okrągły kołek zębatki manometru: TransformOrigin(0.499f, 0.69f).
+ * PUNKT ZACZEPIENIA / OBROTU: Środkowy okrągły kołek zębatki manometru.
+ * Ustawiono pivotX = 0.499f (środek horyzontalnie), pivotY = 0.838f (punkt obrotu wskazówki na dole!).
  */
 @Composable
 fun AnalogGaugeMeter(
@@ -262,7 +263,7 @@ fun AnalogGaugeMeter(
                 .fillMaxSize()
                 .graphicsLayer(
                     rotationZ = angle,
-                    transformOrigin = TransformOrigin(0.499f, 0.69f)
+                    transformOrigin = TransformOrigin(0.499f, 0.838f) // Zgodnie z instrukcją PDF!
                 )
         )
     }
