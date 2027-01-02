@@ -39,6 +39,7 @@ import com.grimreich.ui.components.GrimTactileButton
 import com.grimreich.ui.components.NineSlicePanel
 import com.grimreich.ui.components.PenaltyPaperStamp
 import com.grimreich.ui.components.TribunalHeaderPlaque
+import com.grimreich.ui.exploration.ActiveQuestModal
 import com.grimreich.ui.theme.GrimColors
 import com.grimreich.ui.theme.GrimFonts
 
@@ -56,13 +57,13 @@ fun GrimReichRoot(viewModel: GrimReichViewModel = viewModel()) {
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
+        // Główna podstawa tła
         Image(
             painter = painterResource(id = bgDrawableRes),
             contentDescription = "Tło Lokacji",
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -77,6 +78,7 @@ fun GrimReichRoot(viewModel: GrimReichViewModel = viewModel()) {
                 )
         )
 
+        // Główny stos interfejsu
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -92,7 +94,10 @@ fun GrimReichRoot(viewModel: GrimReichViewModel = viewModel()) {
                 when (state.activeTab) {
                     GrimTab.PUSTE_DROGI -> PusteDrogiScreen(
                         state = state,
-                        onSelectZone = viewModel::selectZone
+                        onSelectZone = { idx ->
+                            viewModel.selectZone(idx)
+                            viewModel.openActiveQuestForZone(state.zones[idx])
+                        }
                     )
                     GrimTab.STARCIE_WYMAZANIA -> StarcieWymazaniaScreen(
                         state = state,
@@ -109,6 +114,15 @@ fun GrimReichRoot(viewModel: GrimReichViewModel = viewModel()) {
             GrimBottomNavBar(
                 activeTab = state.activeTab,
                 onSelectTab = viewModel::selectTab
+            )
+        }
+
+        // Nakładka Modala - Pętla Questowa (jeśli jakikolwiek quest jest aktywny)
+        if (state.activeQuest != null) {
+            ActiveQuestModal(
+                questState = state.activeQuest!!,
+                currentEchoPerception = state.echoPerception,
+                onChoiceSelected = viewModel::resolveQuestChoice
             )
         }
     }

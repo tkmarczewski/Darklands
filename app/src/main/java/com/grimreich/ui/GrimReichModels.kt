@@ -3,8 +3,11 @@ package com.grimreich.ui
 import androidx.annotation.DrawableRes
 import androidx.lifecycle.ViewModel
 import com.grimreich.R
+import com.grimreich.domain.engine.ContentCampaignEngine
 import com.grimreich.domain.model.PhenomenonType
+import com.grimreich.domain.model.QuestChoice
 import com.grimreich.domain.model.SelfAspect
+import com.grimreich.domain.model.VerdictDecision
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -49,11 +52,28 @@ data class EnemyData(
     val integrityMax: Int
 )
 
+// Nowy stan UI dla aktywnego śledztwa (Questa)
+data class ActiveQuestUiState(
+    val questId: String,
+    val title: String,
+    val description: String,
+    val choices: List<QuestChoiceUi>
+)
+
+// Dedykowany model wyboru dla UI, aby nie mieszać z czystą domeną w tym miejscu (ominięcie błędu kompilacji)
+data class QuestChoiceUi(
+    val choiceId: String,
+    val text: String,
+    val requiredEchoPerception: Int,
+    val resultingVerdict: VerdictDecision
+)
+
 data class GrimGameState(
     val characterName: String = "WĘDROWIEC",
     val layerSubtitle: String = "L1 — WARSTWA MATERIALNA (SZYFR)",
     val ontologicalMass: Int = 10,
     val echoCount: Int = 1,
+    val echoPerception: Int = 1, // Ważne dla odblokowywania opcji szeptu Szyfru
     val anchorCohesion: Int = 100,
     val anchorMax: Int = 100,
     val activeTab: GrimTab = GrimTab.PUSTE_DROGI,
@@ -63,7 +83,8 @@ data class GrimGameState(
     val enemy: EnemyData = defaultEnemy(),
     val lastCombatNote: String = "SZYFR: Wykryto próbę korekty przez Garbage Collector.",
     val aspects: List<SelfAspectUi> = defaultAspects(),
-    val verdicts: List<TribunalVerdict> = defaultVerdicts()
+    val verdicts: List<TribunalVerdict> = defaultVerdicts(),
+    val activeQuest: ActiveQuestUiState? = null // Jeśli null, modal śledztwa jest zamknięty
 ) {
     val activeZone: PhenomenonZone get() = zones.getOrElse(activeZoneIndex) { zones.first() }
     val unifiedCount: Int get() = aspects.count { it.unified }
@@ -155,8 +176,7 @@ fun defaultAspects(): List<SelfAspectUi> = listOf(
 
 fun defaultVerdicts(): List<TribunalVerdict> = listOf(
     TribunalVerdict("V-101", "VERDICT-I", "Sprawa Zaginionego Wpisu w Rejestrze", "ZGODNY Z PARADYGMATEM"),
-    TribunalVerdict("V-102", "BLOOD-IV", "Szept Krwawej Ikony w Równinach Koronnych", "KOREKTA W TOKU"),
-    TribunalVerdict("V-103", "META-VII", "Ostatni Wpis: Margines Symulacji", "ODROCZONY (L5)")
+    TribunalVerdict("V-102", "BLOOD-IV", "Szept Krwawej Ikony w Równinach Koronnych", "KOREKTA W TOKU")
 )
 
 class GrimReichViewModel : ViewModel() {
@@ -174,6 +194,79 @@ class GrimReichViewModel : ViewModel() {
             } else s
         }
     }
+
+    // -------------------------------------------------------------------------
+    // QUEST LOOP ENGINE (ŚLEDZTWA)
+    // -------------------------------------------------------------------------
+
+    fun openActiveQuestForZone(zone: PhenomenonZone) {
+        // Zależnie od strefy ładujemy odpowiedni Quest.
+        // Docelowo podpięte będzie tu wyciąganie z LedgerAssetLoader'a
+        val questState = ActiveQuestUiState(
+            questId = "Q_DEMO_${zone.id}",
+            title = "Śledztwo w strefie: ${zone.shortTitle}",
+            description = "Gęsta, dławiąca ${zone.shortTitle.lowercase()} wdziera się w płuca.\n\nOdrzut, stojący na rogu zrujnowanej ulicy, błaga o zachowanie jego wspomnień. Procesor Trybunału klasyfikuje go jednak jako błąd krytyczny Szyfru i żąda natychmiastowego wymazania.\n\nCo zapiszesz w Rejestrze Prawdy?",
+            choices = listOf(
+                QuestChoiceUi(
+                    choiceId = "C_1",
+                    text = "Zastosuj się do Paradygmatu (Zezwól na wymazanie) [Nagroda: +2 Masy]",
+                    requiredEchoPerception = 0,
+                    resultingVerdict = VerdictDecision.ALIGNED
+                ),
+                QuestChoiceUi(
+                    choiceId = "C_2",
+                    text = "Przedłuż Procedurę (Zablokuj procesor Trybunału) [Nagroda: +1 Echo]",
+                    requiredEchoPerception = 1,
+                    resultingVerdict = VerdictDecision.TRANSGRESSED
+                )
+            )
+        )
+        _state.update { it.copy(activeQuest = questState) }
+    }
+
+    fun closeActiveQuest() {
+        _state.update { it.copy(activeQuest = null) }
+    }
+
+    fun resolveQuestChoice(choice: QuestChoiceUi) {
+        _state.update { s ->
+            // Sprawdzenie, czy gracz ma odpowiedni poziom Słuchu Echa, aby w ogóle wybrać opcję szeptu Szyfru.
+            if (s.echoPerception < choice.requiredEchoPerception) {
+                return@update s // Brak uprawnień do tego wyboru.
+            }
+
+            // Aplikowanie nagród/kar z wyboru.
+            val newEchoCount = if (choice.resultingVerdict == VerdictDecision.TRANSGRESSED) s.echoCount + 1 else s.echoCount
+            val newMass = if (choice.resultingVerdict == VerdictDecision.ALIGNED) s.ontologicalMass + 2 else s.ontologicalMass
+            val newInstability = if (choice.resultingVerdict == VerdictDecision.TRANSGRESSED) (s.globalInstabilityPct + 5).coerceAtMost(100) else s.globalInstabilityPct
+
+            val formattedStatus = when (choice.resultingVerdict) {
+                VerdictDecision.ALIGNED -> "ZGODNY Z PARADYGMATEM"
+                VerdictDecision.TRANSGRESSED -> "KOREKTA W TOKU"
+                VerdictDecision.ERASED -> "WYMAZANY Z REJESTRU"
+                VerdictDecision.ABSORBED -> "WCHŁONIĘTY PRZEZ KOTWICĘ"
+            }
+
+            val newVerdict = TribunalVerdict(
+                id = "v_${s.verdicts.size + 1}",
+                seriesCode = "SERIA 101",
+                subject = s.activeQuest?.title ?: "Nieznane Śledztwo",
+                status = formattedStatus
+            )
+
+            s.copy(
+                activeQuest = null, // Zamyka modal
+                echoCount = newEchoCount,
+                ontologicalMass = newMass,
+                globalInstabilityPct = newInstability,
+                verdicts = listOf(newVerdict) + s.verdicts
+            )
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // COMBAT & UNIFICATION
+    // -------------------------------------------------------------------------
 
     fun extractMass() {
         _state.update { s ->
