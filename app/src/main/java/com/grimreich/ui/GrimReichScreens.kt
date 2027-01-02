@@ -146,14 +146,14 @@ fun PusteDrogiScreen(
                         text = state.characterName,
                         fontFamily = GrimFonts.Display,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 20.sp,
-                        letterSpacing = 1.8.sp,
+                        fontSize = 18.sp,
+                        letterSpacing = 1.5.sp,
                         color = GrimColors.BrassBright
                     )
                     Text(
                         text = state.layerSubtitle,
                         fontFamily = GrimFonts.Body,
-                        fontSize = 12.sp,
+                        fontSize = 11.sp,
                         color = GrimColors.TextSecondary
                     )
                 }
@@ -173,7 +173,7 @@ fun PusteDrogiScreen(
             }
         }
 
-        // 2. Mosiężna Rura Spoistości Kotwicy z płynnym bursztynem
+        // 2. Mosiężna Rura Spoistości Kotwicy z zaworem
         GlassPipeGaugeBar(
             label = "Spoistość Kotwicy",
             valueText = "${state.anchorCohesion}/${state.anchorMax}",
@@ -233,7 +233,7 @@ fun PusteDrogiScreen(
                     )
                 }
 
-                // Manometr Niestabilności Szyfru z obracaną igłą
+                // Manometr Niestabilności Szyfru z obracaną igłą (punkt obrotu: pivotX = 0.499, pivotY = 0.69)
                 Row(
                     modifier = Modifier.weight(1.2f),
                     verticalAlignment = Alignment.CenterVertically,
@@ -243,7 +243,7 @@ fun PusteDrogiScreen(
                         Text(
                             text = "Niestabilność Szyfru: ${state.globalInstabilityPct}%",
                             fontFamily = GrimFonts.Mono,
-                            fontSize = 11.sp,
+                            fontSize = 10.sp,
                             color = GrimColors.CrimsonBright
                         )
                     }
@@ -276,13 +276,14 @@ private fun PhenomenonZoneCard(
             contentScale = ContentScale.FillBounds,
             modifier = Modifier
                 .fillMaxSize()
-                .alpha(if (zone.unlocked) 1f else 0.72f)
+                .alpha(if (zone.unlocked) 1f else 0.85f)
         )
 
+        // MARGINESY WEWNĘTRZNE (24.dp w pionie): Napis trafia dokładnie w jasne pole pergaminu zamiast na metalową ramkę!
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 4.dp, vertical = 8.dp),
+                .padding(horizontal = 4.dp, vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
@@ -290,8 +291,9 @@ private fun PhenomenonZoneCard(
                 text = zone.shortTitle,
                 fontFamily = GrimFonts.Display,
                 fontWeight = FontWeight.Bold,
-                fontSize = 11.sp,
-                color = if (selected) GrimColors.BrassBright else GrimColors.TextInkDark,
+                fontSize = 12.sp,
+                letterSpacing = 0.5.sp,
+                color = if (selected) GrimColors.BrassBright else GrimColors.CrimsonDark,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center
@@ -302,14 +304,14 @@ private fun PhenomenonZoneCard(
                     painter = painterResource(zone.iconRes),
                     contentDescription = null,
                     modifier = Modifier
-                        .size(40.dp)
-                        .alpha(if (zone.unlocked) 1f else 0.28f)
+                        .size(36.dp)
+                        .alpha(if (zone.unlocked) 1f else 0.35f)
                 )
                 if (!zone.unlocked) {
                     Image(
                         painter = painterResource(R.drawable.wax_seal_locked),
                         contentDescription = "Zapieczętowane",
-                        modifier = Modifier.size(34.dp)
+                        modifier = Modifier.size(32.dp)
                     )
                 }
             }
@@ -317,9 +319,11 @@ private fun PhenomenonZoneCard(
             Text(
                 text = if (zone.unlocked) zone.prophet else "ZAPIEĆ.",
                 fontFamily = GrimFonts.Mono,
-                fontSize = 9.sp,
-                color = if (selected) GrimColors.TextSecondary else GrimColors.TextInkDark.copy(alpha = 0.7f),
-                maxLines = 1
+                fontWeight = FontWeight.Bold,
+                fontSize = 10.sp,
+                color = if (selected) GrimColors.BrassMid else GrimColors.IronDark,
+                maxLines = 1,
+                textAlign = TextAlign.Center
             )
         }
     }
@@ -339,13 +343,13 @@ fun StarcieWymazaniaScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Skrzydlata Tablica Nagłówkowa
+        // Skrzydlata Tablica Nagłówkowa z wyśrodkowanym napisem
         TribunalHeaderPlaque(title = "STARCIE WYMAZANIA")
 
-        // Karta Przeciwnika (2 kolumny: panoramiczny baner Cienia po lewej + dane i podarta etykieta po prawej)
+        // Karta Przeciwnika (kontrolowane rozmiary czcionek bez przepełnienia)
         NineSlicePanel(
             panelRes = R.drawable.panel_tribunal_crimson_9slice,
-            contentPadding = PaddingValues(14.dp),
+            contentPadding = PaddingValues(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
@@ -353,7 +357,7 @@ fun StarcieWymazaniaScreen(
             Row(
                 modifier = Modifier.fillMaxSize(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 // Panoramiczny Baner Cienia
                 Box(
@@ -373,33 +377,43 @@ fun StarcieWymazaniaScreen(
 
                 Column(
                     modifier = Modifier.weight(1.3f),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
                         text = state.enemy.name,
                         fontFamily = GrimFonts.Display,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 17.sp,
-                        letterSpacing = 1.sp,
-                        color = GrimColors.TextPrimary
+                        fontSize = 14.sp,
+                        letterSpacing = 0.8.sp,
+                        color = GrimColors.TextPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     Text(
                         text = state.enemy.subtitle,
                         fontFamily = GrimFonts.Body,
                         fontStyle = FontStyle.Italic,
-                        fontSize = 12.sp,
-                        color = GrimColors.TextSecondary
+                        fontSize = 11.sp,
+                        color = GrimColors.TextSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         PenaltyPaperStamp(text = "Kradnie ${state.enemy.drainPerTurn} Masy / Turę")
+                        Text(
+                            text = "${state.enemy.integrityCurrent}/${state.enemy.integrityMax}",
+                            fontFamily = GrimFonts.Mono,
+                            fontSize = 10.sp,
+                            color = GrimColors.TextSecondary
+                        )
                     }
                     Text(
                         text = state.lastCombatNote,
                         fontFamily = GrimFonts.Body,
-                        fontSize = 12.sp,
+                        fontSize = 10.sp,
                         color = GrimColors.BrassBright,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -415,7 +429,7 @@ fun StarcieWymazaniaScreen(
         ) {
             NineSlicePanel(
                 panelRes = R.drawable.panel_archival_brass_9slice,
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 modifier = Modifier.weight(1f)
             ) {
                 Row(
@@ -425,17 +439,17 @@ fun StarcieWymazaniaScreen(
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Image(
                             painter = painterResource(R.drawable.hud_masa_gear),
                             contentDescription = null,
-                            modifier = Modifier.size(28.dp)
+                            modifier = Modifier.size(24.dp)
                         )
                         Text(
                             text = "Masa Ontologiczna",
                             fontFamily = GrimFonts.Display,
-                            fontSize = 13.sp,
+                            fontSize = 12.sp,
                             color = GrimColors.TextSecondary
                         )
                     }
@@ -443,7 +457,7 @@ fun StarcieWymazaniaScreen(
                         text = state.ontologicalMass.toString(),
                         fontFamily = GrimFonts.Mono,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 22.sp,
+                        fontSize = 20.sp,
                         color = GrimColors.BrassBright
                     )
                 }
@@ -451,7 +465,7 @@ fun StarcieWymazaniaScreen(
 
             NineSlicePanel(
                 panelRes = R.drawable.panel_archival_brass_9slice,
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                 modifier = Modifier.weight(1f)
             ) {
                 GlassPipeGaugeBar(
@@ -599,7 +613,7 @@ fun RejestrPrawdyScreen(
             // Zapisane Wyroki Trybunału (przewijalna księga)
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "ZAPISANE WYROKI TRYBUNAŁU W SZYFRZE:",
+                    text = "ZAPISANE WYROKI TRYBUNAŁU",
                     fontFamily = GrimFonts.Mono,
                     fontSize = 10.sp,
                     letterSpacing = 1.5.sp,

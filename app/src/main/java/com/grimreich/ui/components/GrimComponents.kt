@@ -165,7 +165,7 @@ fun GlassPipeGaugeBar(
             Text(
                 text = label,
                 fontFamily = GrimFonts.Display,
-                fontSize = 12.sp,
+                fontSize = 11.sp,
                 letterSpacing = 0.6.sp,
                 color = GrimColors.TextSecondary
             )
@@ -173,7 +173,7 @@ fun GlassPipeGaugeBar(
                 text = valueText,
                 fontFamily = GrimFonts.Mono,
                 fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
+                fontSize = 11.sp,
                 color = GrimColors.BrassBright
             )
         }
@@ -181,7 +181,7 @@ fun GlassPipeGaugeBar(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(36.dp),
+                .height(30.dp),
             contentAlignment = Alignment.CenterStart
         ) {
             Image(
@@ -234,16 +234,17 @@ fun GrimProgressBar(
 
 /**
  * Manometr Niestabilności Szyfru z obracaną mosiężną igłą (AnalogGaugeMeter).
+ * PUNKT ZACZEPIENIA / OBROTU: Środkowy okrągły kołek zębatki manometru: TransformOrigin(0.499f, 0.69f).
  */
 @Composable
 fun AnalogGaugeMeter(
     instabilityPct: Float,
     modifier: Modifier = Modifier
 ) {
-    val angle = -75f + (instabilityPct.coerceIn(0f, 100f) / 100f) * 150f
+    val angle = -70f + (instabilityPct.coerceIn(0f, 100f) / 100f) * 140f
 
     Box(
-        modifier = modifier.size(120.dp, 80.dp),
+        modifier = modifier.size(100.dp, 70.dp),
         contentAlignment = Alignment.Center
     ) {
         Image(
@@ -261,7 +262,7 @@ fun AnalogGaugeMeter(
                 .fillMaxSize()
                 .graphicsLayer(
                     rotationZ = angle,
-                    transformOrigin = TransformOrigin(0.499f, 0.838f)
+                    transformOrigin = TransformOrigin(0.499f, 0.69f)
                 )
         )
     }
@@ -278,7 +279,7 @@ fun TribunalHeaderPlaque(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(54.dp),
+            .height(44.dp),
         contentAlignment = Alignment.Center
     ) {
         Image(
@@ -291,9 +292,11 @@ fun TribunalHeaderPlaque(
             text = title.uppercase(),
             fontFamily = GrimFonts.Display,
             fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
-            letterSpacing = 2.2.sp,
-            color = GrimColors.BrassBright
+            fontSize = 14.sp,
+            letterSpacing = 1.5.sp,
+            color = GrimColors.BrassBright,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
@@ -308,8 +311,8 @@ fun PenaltyPaperStamp(
 ) {
     Box(
         modifier = modifier
-            .width(180.dp)
-            .height(44.dp)
+            .width(160.dp)
+            .height(38.dp)
             .rotate(-2f),
         contentAlignment = Alignment.Center
     ) {
@@ -323,8 +326,10 @@ fun PenaltyPaperStamp(
             text = text,
             fontFamily = GrimFonts.Mono,
             fontWeight = FontWeight.Bold,
-            fontSize = 11.sp,
-            color = GrimColors.CrimsonBright
+            fontSize = 9.sp,
+            color = GrimColors.CrimsonBright,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
@@ -358,7 +363,7 @@ fun GrimTactileButton(
 
     Box(
         modifier = modifier
-            .heightIn(min = 50.dp)
+            .heightIn(min = 46.dp)
             .graphicsLayer(scaleX = scale, scaleY = scale, alpha = alpha)
             .clickable(
                 enabled = enabled,
@@ -375,23 +380,23 @@ fun GrimTactileButton(
             modifier = Modifier.matchParentSize()
         )
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             if (iconRes != null) {
                 Image(
                     painter = painterResource(iconRes),
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
             Text(
                 text = text,
                 fontFamily = GrimFonts.Display,
                 fontWeight = FontWeight.Bold,
-                fontSize = 14.sp,
-                letterSpacing = 0.7.sp,
+                fontSize = 12.sp,
+                letterSpacing = 0.5.sp,
                 color = GrimColors.TextPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -426,7 +431,7 @@ fun GrimResourceBadge(
 ) {
     NineSlicePanel(
         panelRes = R.drawable.panel_archival_brass_9slice,
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
         modifier = modifier
     ) {
         Row(
@@ -436,13 +441,13 @@ fun GrimResourceBadge(
             Image(
                 painter = painterResource(iconRes),
                 contentDescription = contentDescription,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(18.dp)
             )
             Text(
                 text = value.toString(),
                 fontFamily = GrimFonts.Mono,
                 fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
+                fontSize = 14.sp,
                 color = GrimColors.TextPrimary
             )
         }
@@ -453,7 +458,7 @@ fun GrimResourceBadge(
 fun GrimPortraitFrame(
     @DrawableRes portraitRes: Int,
     contentDescription: String,
-    size: Dp = 64.dp,
+    size: Dp = 56.dp,
     modifier: Modifier = Modifier
 ) {
     Box(modifier = modifier.size(size)) {
@@ -463,7 +468,7 @@ fun GrimPortraitFrame(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(5.dp)
+                .padding(4.dp)
                 .clip(RoundedCornerShape(3.dp))
         )
         Image(
@@ -492,7 +497,7 @@ fun GrimBottomNavBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(50.dp),
+            .height(46.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         GrimTab.entries.forEach { tab ->
@@ -522,21 +527,21 @@ fun GrimBottomNavBar(
                 )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
                     Image(
                         painter = painterResource(iconRes),
                         contentDescription = null,
                         modifier = Modifier
-                            .size(18.dp)
+                            .size(16.dp)
                             .alpha(if (selected) 1f else 0.55f)
                     )
                     Text(
                         text = label,
                         fontFamily = GrimFonts.Display,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                        fontSize = 12.sp,
+                        fontSize = 11.sp,
                         letterSpacing = 0.5.sp,
                         color = if (selected) GrimColors.BrassBright else GrimColors.TextSecondary,
                         maxLines = 1,
@@ -560,7 +565,7 @@ fun GrimCard(
     ) {
         Column(modifier = Modifier.padding(2.dp)) {
             if (title.isNotBlank()) {
-                Text(title.uppercase(), color = AbsoluteGold, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(title.uppercase(), color = AbsoluteGold, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(4.dp))
             }
             content()
